@@ -71,6 +71,36 @@
       ],
       "weight_g": 60
     },
+    "glass_jar": {
+      "bin": "recycle",
+      "icon": "glass",
+      "name": {
+        "en": "Glass jar",
+        "th": "ขวดโหลแก้ว",
+        "zh": "玻璃罐",
+        "ko": "유리병"
+      },
+      "prompts": [
+        "a glass food jar",
+        "an empty glass jar",
+        "a glass sauce jar"
+      ]
+    },
+    "newspaper": {
+      "bin": "recycle",
+      "icon": "carton",
+      "name": {
+        "en": "Newspaper / magazine",
+        "th": "หนังสือพิมพ์ / นิตยสาร",
+        "zh": "报纸 / 杂志",
+        "ko": "신문 / 잡지"
+      },
+      "prompts": [
+        "a newspaper",
+        "a folded newspaper",
+        "a magazine"
+      ]
+    },
     "fruit_peel": {
       "bin": "organic",
       "co2_saved_g": 20,
@@ -107,6 +137,51 @@
         "cooked rice"
       ],
       "weight_g": 250
+    },
+    "eggshells": {
+      "bin": "organic",
+      "icon": "food",
+      "name": {
+        "en": "Eggshells",
+        "th": "เปลือกไข่",
+        "zh": "蛋壳",
+        "ko": "달걀 껍데기"
+      },
+      "prompts": [
+        "eggshells",
+        "a cracked eggshell",
+        "empty eggshells after cooking"
+      ]
+    },
+    "coffee_grounds": {
+      "bin": "organic",
+      "icon": "food",
+      "name": {
+        "en": "Coffee grounds",
+        "th": "กากกาแฟ",
+        "zh": "咖啡渣",
+        "ko": "커피 찌꺼기"
+      },
+      "prompts": [
+        "used coffee grounds",
+        "coffee grounds in a filter",
+        "spent coffee grounds"
+      ]
+    },
+    "tea_bag": {
+      "bin": "organic",
+      "icon": "food",
+      "name": {
+        "en": "Tea bag / tea leaves",
+        "th": "ถุงชา / ใบชา",
+        "zh": "茶包 / 茶叶",
+        "ko": "티백 / 찻잎"
+      },
+      "prompts": [
+        "a used tea bag",
+        "loose used tea leaves",
+        "tea leaves after brewing"
+      ]
     },
     "plastic_bag": {
       "bin": "general",
@@ -217,6 +292,36 @@
       ],
       "weight_g": 4
     },
+    "cigarette_butt": {
+      "bin": "general",
+      "icon": "other",
+      "name": {
+        "en": "Cigarette butt",
+        "th": "ก้นบุหรี่",
+        "zh": "烟头",
+        "ko": "담배꽁초"
+      },
+      "prompts": [
+        "a cigarette butt",
+        "a used cigarette filter",
+        "a cigarette stub"
+      ]
+    },
+    "diaper": {
+      "bin": "general",
+      "icon": "tissue",
+      "name": {
+        "en": "Disposable diaper",
+        "th": "ผ้าอ้อมสำเร็จรูป",
+        "zh": "一次性尿布",
+        "ko": "일회용 기저귀"
+      },
+      "prompts": [
+        "a disposable diaper",
+        "a used baby diaper",
+        "a rolled-up diaper"
+      ]
+    },
     "battery": {
       "bin": "hazardous",
       "co2_saved_g": 0,
@@ -312,6 +417,54 @@
         "an insecticide spray can",
         "a container of weed killer",
         "a pesticide container"
+      ]
+    },
+    "electronic_waste": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "battery",
+      "name": {
+        "en": "Small electronic device",
+        "th": "อุปกรณ์อิเล็กทรอนิกส์ขนาดเล็ก",
+        "zh": "小型电子设备",
+        "ko": "소형 전자기기"
+      },
+      "prompts": [
+        "an old mobile phone for recycling",
+        "a broken smartphone",
+        "a small discarded electronic device"
+      ]
+    },
+    "vape": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "spray",
+      "name": {
+        "en": "Vape / e-cigarette",
+        "th": "บุหรี่ไฟฟ้า",
+        "zh": "电子烟",
+        "ko": "전자담배"
+      },
+      "prompts": [
+        "a disposable vape",
+        "an electronic cigarette",
+        "a used vaping device with a battery"
+      ]
+    },
+    "mercury_thermometer": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "bulb",
+      "name": {
+        "en": "Mercury thermometer",
+        "th": "ปรอทวัดไข้แบบมีสารปรอท",
+        "zh": "水银温度计",
+        "ko": "수은 체온계"
+      },
+      "prompts": [
+        "a glass mercury thermometer",
+        "an old mercury fever thermometer",
+        "a mercury thermometer with a silver line"
       ]
     },
     "unknown": {
