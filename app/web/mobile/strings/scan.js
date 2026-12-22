@@ -2,6 +2,8 @@
 export const SCAN = {
   scan_h: { en: 'Which bin does it go in?', th: 'ขยะนี้ทิ้งถังไหน?', zh: '这个垃圾该扔哪个桶？', ko: '어느 통에 버릴까요?' },
   scan_sub: { en: 'Take one clear photo of the item.', th: 'ถ่ายรูปขยะให้ชัด 1 รูป', zh: '给物品拍一张清晰的照片', ko: '물건을 선명하게 한 장 찍어 주세요' },
+  kids_scan_h: { en: 'Where does this go?', th: 'ชิ้นนี้ทิ้งถังไหน?', zh: '这个该放进哪个桶？', ko: '이건 어느 통에 넣을까요?' },
+  kids_scan_sub: { en: 'Take a picture. We’ll help you sort it.', th: 'ถ่ายรูป แล้วเราจะช่วยแยกขยะ', zh: '拍张照片，我们来帮你分类', ko: '사진을 찍으면 분리배출을 도와줄게요' },
   take_photo: { en: 'Take photo', th: 'ถ่ายรูป', zh: '拍照', ko: '사진 찍기' },
   flip_cam: { en: 'Switch camera', th: 'สลับกล้อง', zh: '切换摄像头', ko: '카메라 전환' },
   from_gallery: { en: 'Choose from gallery', th: 'เลือกจากคลังรูป', zh: '从相册选择', ko: '앨범에서 선택' },
@@ -20,6 +22,8 @@ export const SCAN = {
   likely: { en: 'Likely: {i}', th: 'น่าจะเป็น: {i}', zh: '可能是：{i}', ko: '아마도: {i}' },
   retake: { en: 'Retake photo', th: 'ถ่ายใหม่', zh: '重新拍照', ko: '다시 찍기' },
   general_hint: { en: 'Anything else, or dirty items', th: 'อื่น ๆ หรือของที่สกปรก', zh: '其他或脏污物品', ko: '그 외 또는 더러운 물건' },
+  hazard_help: { en: 'Keep it separate and use a marked hazardous-waste drop-off. Ask site staff if unsure.', th: 'แยกไว้และนำไปจุดรับขยะอันตรายที่มีป้าย หากไม่แน่ใจให้สอบถามเจ้าหน้าที่', zh: '请单独存放并送到有标识的有害垃圾回收点。不确定时请询问工作人员。', ko: '따로 보관해 표시된 유해 폐기물 수거 장소에 가져가세요. 잘 모르겠으면 현장 직원에게 물어보세요.' },
+  kids_hazard_help: { en: 'Ask an adult to help. Don’t open or break it, or put it in a regular bin. Use a marked hazardous-waste drop-off.', th: 'ขอให้ผู้ใหญ่ช่วย อย่าเปิดหรือทุบ และอย่าทิ้งในถังทั่วไป ให้นำไปจุดรับขยะอันตรายที่มีป้าย', zh: '请找大人帮忙。不要打开或打碎，也不要放进普通垃圾桶。请送到有标识的有害垃圾回收点。', ko: '어른에게 도와 달라고 하세요. 열거나 깨뜨리지 말고 일반 쓰레기통에 버리지 마세요. 표시된 유해 폐기물 수거 장소에 가져가세요.' },
   learned: { en: 'Recognised from a taught example', th: 'จำได้จากตัวอย่างที่สอนไว้', zh: '根据已学习的样本识别', ko: '학습한 예시로 인식' },
   saved_off: { en: 'Could not save this scan (offline?). The answer is still right.', th: 'บันทึกการสแกนไม่ได้ (ออฟไลน์?) แต่คำตอบยังถูกต้อง', zh: '无法保存本次扫描（离线？），结果仍然有效', ko: '스캔을 저장하지 못했어요(오프라인?). 결과는 맞아요' },
   cam_blocked: { en: 'Camera blocked. Allow camera access in the browser, or choose a photo.', th: 'กล้องถูกบล็อก อนุญาตกล้องในเบราว์เซอร์ หรือเลือกรูป', zh: '摄像头被阻止。请在浏览器中允许，或选择照片', ko: '카메라가 차단됐어요. 브라우저에서 허용하거나 사진을 고르세요' },

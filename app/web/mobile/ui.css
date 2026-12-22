@@ -42,3 +42,8 @@ span.avatar.avatar{width:52px;height:52px;flex:none;border-radius:50%;display:gr
 .tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:8px;background:#EDEFEB;color:var(--mute);font-size:12px;font-style:normal;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:2px}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em}
 .foot{margin:8px 18px 0;font-size:13px;line-height:1.4;color:var(--mute)}
+
+/* Child-friendly mode keeps the same flows but makes the most-used touch targets easier to hit. */
+.kid-mode .btn,.kid-mode .r-btn,.kid-mode .round-btn,.kid-mode .tabs a{min-height:60px}
+.kid-mode .btn,.kid-mode .r-btn,.kid-mode .row{font-size:1.1em}
+.kid-mode .large{font-size:38px}

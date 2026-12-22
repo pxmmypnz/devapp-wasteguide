@@ -7,6 +7,7 @@ export const $ = (s, root = document) => root.querySelector(s);
 export const S = {
   cfg: null,                 // /api/config
   lang: store.get('rs.lang', 'en'),
+  kidMode: store.get('rs.kids', 'false') === 'true',
   ai: null, aiReady: null,   // classifier, and a promise that resolves when it is loaded (null result = failed)
   screen: 'scan',
   scanType: '',              // bin type the last scan pointed to; the map filters on it

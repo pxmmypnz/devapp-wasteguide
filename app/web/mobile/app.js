@@ -51,6 +51,7 @@ document.addEventListener('pointerdown', e => { if (!langList.hidden && !e.targe
 
 function chrome() {
   document.documentElement.lang = S.lang;
+  document.documentElement.classList.toggle('kid-mode', S.kidMode);
   renderLang();
   $('.pts').setAttribute('aria-label', t('pf_points'));
   document.querySelectorAll('[data-k]').forEach(el => { el.textContent = t(el.dataset.k); });

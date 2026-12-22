@@ -110,7 +110,7 @@ function home() {
   stopCam();
   mode = 'item';
   root().innerHTML = `<div class="pad scan-home">
-    <div class="sh-top"><h1>${esc(t('scan_h'))}</h1><p class="sub">${esc(t('scan_sub'))}</p>
+    <div class="sh-top"><h1>${esc(t(S.kidMode ? 'kids_scan_h' : 'scan_h'))}</h1><p class="sub">${esc(t(S.kidMode ? 'kids_scan_sub' : 'scan_sub'))}</p>
       <p class="sh-label">${esc(t('trash_types'))}</p><div class="legend-wrap"><div class="legend3">${binCards()}</div></div></div>
     <div class="sh-mid"><div class="vf-wrap"><div class="vf" id="vf">${CORNERS}</div></div><div id="aiLine">${aiLine()}</div></div>
     <div class="cam-row">
@@ -136,6 +136,9 @@ function result(photo, best, res) {
   mode = 'item';
   const canCheck = !!item && best?.p != null;   // a bin check needs an item the AI was sure about
   binCtx = canCheck ? { item, photo, best, res } : null;
+  const hazardHelp = res.bin === 'hazardous'
+    ? `<p class="hazard-help" role="note">${icon('warn')}${esc(t(S.kidMode ? 'kids_hazard_help' : 'hazard_help'))}</p>`
+    : '';
   root().innerHTML = `<div class="result" style="--c:${b.color};--ink:${b.ink}">
       <div class="r-top"><img class="r-photo" src="${photo}" alt="">
         <div class="r-item">${icon(S.cfg.items[item || 'unknown']?.icon || 'unknown')}<div><b>${esc(item ? iname(item) : bname(res.bin))}</b>
@@ -144,6 +147,7 @@ function result(photo, best, res) {
         <div class="r-bin">${icon(b.icons[0], '', 1.6)}</div>
         <b class="r-name">${esc(bname(res.bin))}</b>
         <p class="r-put">${esc(t('put', { c: b.colour_name[S.lang] ?? b.colour_name.en }))}</p>
+        ${hazardHelp}
       </div>
       <div class="r-actions">
         ${canCheck ? `<button class="r-btn primary" id="checkBin">${icon('camera')}${esc(t('check_bin'))}</button>` : ''}

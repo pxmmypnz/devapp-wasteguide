@@ -10,3 +10,8 @@
 .bar-row .val{text-align:right;font-size:15px}
 .trash > .row:first-child{padding-bottom:4px}
 .muted{color:var(--mute);font-size:15px}
+.kids-switch{width:52px;height:32px;flex:none;padding:3px;border:0;border-radius:18px;background:#AEB6B1;transition:background .2s}
+.kids-switch span{display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.kids-switch[aria-checked=true]{background:var(--brand)}
+.kids-switch[aria-checked=true] span{transform:translateX(20px)}
+.kids-switch:focus-visible{outline:3px solid var(--brand);outline-offset:2px}

@@ -16,6 +16,12 @@ export function initProfile() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.range) { range = b.dataset.range; store.set('rs.range', range); return render(); }
     if (b.id === 'pfReports') { S.wantReports = true; location.hash = '#map'; }
+    else if (b.id === 'pfKids') {
+      S.kidMode = !S.kidMode;
+      store.set('rs.kids', String(S.kidMode));
+      document.documentElement.classList.toggle('kid-mode', S.kidMode);
+      render();
+    }
     else if (b.id === 'pfCopy') {
       try { await navigator.clipboard.writeText(getWalletId()); toast(t('pf_copied')); }
       catch { toast(getWalletId()); }   // no clipboard (plain http): show the full code to copy by hand
@@ -71,6 +77,11 @@ function render() {
     <section class="group">
       <div class="row"><span>${esc(t('pf_points'))}</span><b class="val">${wallet ? wallet.points : '–'}</b></div>
       <div class="row"><span>${esc(t('pf_co2'))}<em class="tag">${esc(t('pf_estimate'))}</em></span><b class="val">${esc(fmtCo2(st.co2_g))}</b></div>
+    </section>
+    <section class="group kids-setting">
+      <div class="row"><div class="txt"><b>${esc(t('pf_kids_mode'))}</b><span>${esc(t('pf_kids_hint'))}</span></div>
+        <button type="button" class="kids-switch" id="pfKids" role="switch" aria-checked="${S.kidMode}" aria-label="${esc(t('pf_kids_mode'))}">
+          <span></span></button></div>
     </section>
     <section class="group"><button class="row" id="pfReports"><span>${esc(t('your_reports'))}</span>${icon('chevron', 'chev')}</button></section>
     <p class="foot">${esc(t('pf_note'))}</p></div>`;
