@@ -58,6 +58,7 @@ GitHub Actions --> Amazon ECR --> AWS EC2 (rolled out with AWS Systems Manager)
 - The phone runs the AI model in the browser. The app sends each scan result (item, confidence, location, time) to the server.
 - The staff console talks to the same server. It needs a staff sign-in.
 - The server keeps scans, bins and reports in SQLite. Report photos go to disk, or to an S3-compatible bucket when one is set.
+- See the [database schema diagram](docs/database-schema.md) for the tables and their logical relationships.
 
 ## Tech stack
 
