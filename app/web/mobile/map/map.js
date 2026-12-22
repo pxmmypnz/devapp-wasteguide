@@ -20,7 +20,7 @@ const directionsUrl = b => `https://www.google.com/maps/dir/?api=1&destination=$
 
 let map = null, userMarker = null, markers = null, line = null, tilesWarned = false;
 let binsLoading = true;   // until the first bins request has answered (success or failure): the sheet shows a skeleton
-let bins = [], selId = null, fromCenter = true, lastFetchPos = null, unwatch = null;
+let bins = [], selId = null, fromCenter = true, lastFetchPos = null, unwatch = null, binsRequest = 0;
 /* What the sheet shows. 'bin': a bin's card (the first bin if none is picked). 'form': the report form for formBin
    (null = this spot). 'sent': the confirmation. 'mine': your reports. Unsent drafts are kept per target. */
 let mode = 'bin', formBin = null, sentInfo = null, mineRows = null;
@@ -53,7 +53,7 @@ export function initMap() {
     <button class="reports-pill" id="reportsPill" hidden>${icon('flag')}${esc(t('your_reports'))}</button></div>`;
   $('#mapChips').onclick = e => {
     const b = e.target.closest('button[data-t]'); if (!b) return;
-    S.scanType = b.dataset.t; selId = null; mode = 'bin'; refresh();
+    S.scanType = b.dataset.t; S.autoSelectNearest = false; selId = null; mode = 'bin'; refresh();
   };
   $('#locate').onclick = locate;
   $('#reportsPill').onclick = openMine;
@@ -106,15 +106,29 @@ function chips() {
 
 /* ---------- data ---------- */
 async function refresh({ fit = true } = {}) {
+  const requestId = ++binsRequest;
   chips();
   const o = origin();
+  const hasUserPosition = !!S.pos;
   fromCenter = !S.pos;
   lastFetchPos = S.pos ? { ...S.pos } : null;
   if (binsLoading) sheet();   // show the skeleton while the first request is out
+  let loaded = false;
   try {
     bins = await api(`/api/bins?lat=${o.lat}&lng=${o.lng}${S.scanType ? '&type=' + S.scanType : ''}&limit=40`);
-  } catch (e) { bins = []; toast(t('server_down'), true); }
+    if (requestId !== binsRequest) return;
+    loaded = true;
+  } catch (e) {
+    if (requestId !== binsRequest) return;
+    bins = [];
+    toast(t('server_down'), true);
+  }
   binsLoading = false;
+  if (S.autoSelectNearest && hasUserPosition && S.pos && mode === 'bin' && loaded) {
+    selId = bins[0]?.id ?? null;
+    mode = 'bin';
+    S.autoSelectNearest = false;
+  }
   if (mode === 'bin' && !bins.find(b => b.id === selId)) selId = null;   // no card until a bin is tapped
   sheet(); drawMarkers();
   if (fit) showWay(); else drawWay();
@@ -170,7 +184,7 @@ function sheet() {
   const changed = el.dataset.mode !== mode;   // a new view starts at the top, not where the last one was scrolled to
   el.dataset.mode = mode;
   // Bins are on the map but no card shows until one is tapped. The Your reports pill stands in for the card then.
-  const waiting = mode === 'bin' && !selId && bins.length > 0;
+  const waiting = mode === 'bin' && !selId && bins.length > 0 && !S.autoSelectNearest;
   el.hidden = waiting;
   $('#reportsPill').hidden = !waiting;
   el.classList.toggle('tall', mode === 'form' || mode === 'mine' || mode === 'add');
@@ -187,8 +201,9 @@ function binView() {
     <i class="skel skel-line" style="width:70%;height:20px;margin-top:10px"></i><i class="skel skel-line" style="width:50%;margin-top:10px"></i>
     <i class="skel skel-block" style="height:44px;border-radius:12px;margin-top:14px"></i></div>${myReports}`;
   if (!bins.length) return `${locNote}<div class="near empty">${icon('pin')}<p>${esc(t('no_bins_' + (S.scanType || 'all')))}</p></div>${myReports}`;
+  if (S.autoSelectNearest && !S.pos) return `${locNote}<div class="near empty">${icon('locate')}<p>${esc(t('loc_enable_nearest'))}</p></div>${myReports}`;
   const b = bins.find(x => x.id === selId) || bins[0];
-  const isNearest = b.id === bins[0].id;
+  const isNearest = !!S.pos && b.id === bins[0].id;
   const title = isNearest ? (S.scanType ? t('nearest_type', { c: bname(S.scanType) }) : t('nearest')) : '';
   const others = bins.filter(x => x.id !== b.id).slice(0, 4);
   return `${locNote}
@@ -278,7 +293,7 @@ function onSheet(e) {
   }
 }
 
-function selectBin(id) { selId = id; mode = 'bin'; sheet(); drawMarkers(); showWay(); }
+function selectBin(id) { S.autoSelectNearest = false; selId = id; mode = 'bin'; sheet(); drawMarkers(); showWay(); }
 
 /* b = a bin, or null for this spot. The location comes with the first fix (the watch redraws the sheet). */
 function openForm(b) {
@@ -353,6 +368,7 @@ async function onPhoto(e) {
 export async function enterMap() {
   chips();
   ensureMap();
+  if (S.autoSelectNearest) { mode = 'bin'; selId = null; }
   refresh();   // show bins straight away (from the last known spot or the city centre); the first fix refreshes again
   unwatch?.();
   unwatch = watch(p => {

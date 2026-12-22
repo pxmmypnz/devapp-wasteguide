@@ -6,12 +6,11 @@ WasteGuide is a mobile web app that helps tourists in Chiang Mai sort their wast
 
 There is no hardware. The app works with the ordinary bins already in place.
 
-1. **Photograph an item.** One still photo, not live video. The AI runs in the browser and says what the item is, with a confidence score.
-2. **See which bin it goes in.** The result shows the bin colour and icon. A map shows the nearest bin that takes this waste, with a link to Google Maps for directions.
-3. **Photograph the bin to confirm.** The app checks the bin colour. A correct check earns 10 points, up to 100 a day per wallet.
-4. **Report a problem.** At a bin, the user can report that it is full, broken, missing, dirty or the wrong type. The location is filled in automatically.
+1. **Choose the waste type and take a photo.** Visitors select the item from the managed list. The photo stays on the device; the active sorting flow does not use AI or upload the photo.
+2. **Find a matching bin.** The selected waste type maps to one of the four bin types. The map selects the nearest matching bin and provides a link to Google Maps for directions.
+3. **Report a problem.** At a bin, visitors can report that it is full, broken, missing, dirty or the wrong type. The location is filled in automatically.
 
-The app also has a map of bins and a rewards screen with sample partner shops. The staff console has an Overview (dashboard), a district map, Reports, Bins and an AI review tab. Data that is not real yet is labelled "simulated" or "sample".
+Visitors can suggest missing waste types for staff review and add bin locations on the map. Staff manage waste types, bin locations and reports in the console. The app also has a rewards screen with sample partner shops. Data that is not real yet is labelled "simulated" or "sample".
 
 The interface uses icons and colours first, and text second. It is available in Thai, English, Chinese and Korean.
 
@@ -32,8 +31,8 @@ The colours follow the Thai four-colour bin scheme.
 +------------------------------+      +------------------------------+
 | Mobile app (phone)           |      | Staff console (laptop)       |
 | app/web/mobile               |      | app/web/console              |
-| AI (MobileCLIP) runs here,   |      | Overview, Districts,         |
-| in the browser               |      | Reports, Bins, AI review     |
+| Waste types + local photo    |      | Overview, Districts,         |
+| Nearest-bin map              |      | Reports, Bins, Waste types   |
 +------------------------------+      +------------------------------+
                |                                     |
                +------------------+------------------+
@@ -55,7 +54,7 @@ Optional deploy path (see Deployment):
 GitHub Actions --> Amazon ECR --> AWS EC2 (rolled out with AWS Systems Manager)
 ```
 
-- The phone runs the AI model in the browser. The app sends each scan result (item, confidence, location, time) to the server.
+- The app sends the selected waste type and available location/time metadata to the server. Sorting photos stay on the phone and are not uploaded.
 - The staff console talks to the same server. It needs a staff sign-in.
 - The server keeps scans, bins and reports in SQLite. Report photos go to disk, or to an S3-compatible bucket when one is set.
 - See the [database schema diagram](docs/database-schema.md) for the tables and their logical relationships.
@@ -65,7 +64,7 @@ GitHub Actions --> Amazon ECR --> AWS EC2 (rolled out with AWS Systems Manager)
 | Layer | Technology | Why |
 |---|---|---|
 | Mobile app | HTML, CSS and JavaScript modules, built with Vite | Simple, and it works in a phone browser |
-| Item AI | MobileCLIP-S0 in the browser (Transformers.js and ONNX Runtime Web, vendored) | Runs offline, no API key, no cost per scan |
+| Sorting | User-selected item mapped to a bin type in SQLite | Simple, transparent, and does not send photos to a model |
 | Map | Leaflet with OpenStreetMap tiles | Free, no API key, no billing |
 | Staff console | Same stack as the app, one module per tab | Each tab can change without touching the others |
 | Server | Python 3, standard library only | Nothing to install. boto3 is needed only for S3 photos |
@@ -93,9 +92,9 @@ To create a staff account, and for everything else (the step-by-step checks, the
 
 | Folder | What it holds |
 |---|---|
-| `app/web` | Front-end code: the mobile app (`mobile/`), the staff console (`console/`), shared code, the AI classifier (`ai/`), the wallet page (`wallet/`) and static files in `public/` (model, fonts, images) |
+| `app/web` | Front-end code: the mobile app (`mobile/`), the staff console (`console/`), shared code, the retained classifier (`ai/`, not loaded by the current sort flow), the wallet page (`wallet/`) and static files in `public/` |
 | `app/backend` | The Python server code, one package per domain (scans, bins, reports, checks, dashboard, staff, and so on) |
-| `app/config` | Settings as JSON: items and their AI prompts, AI thresholds, places, bins and wallet points |
+| `app/config` | Settings as JSON, including the initial waste-type seed list, places, bins and wallet points |
 | `app/tools` | Command-line tools: staff accounts, OSM bin import, district import and sample bins |
 | `app/dist` | The built pages (made by `npm run build`, not in git) |
 | `app/data` | The local database and report photos (not in git) |
@@ -113,7 +112,7 @@ For the demo, `deploy/demo-up.sh` starts the container behind a temporary Cloudf
 
 ## Limitations
 
-- The AI's accuracy has not been measured on a labelled test set yet.
+- The current sort flow is manual; the retained AI classifier is not loaded or used.
 - The CO₂ and weight figures are estimates, not measurements.
 - The bins come from OpenStreetMap plus sample bins. Most OpenStreetMap litter bins do not say which waste they take.
 - Demo data is simulated and labelled as such in the app and the console.
@@ -126,7 +125,7 @@ The full list of known limits is in [docs/running-locally.md](docs/running-local
 
 - **OpenStreetMap:** bin locations (imported from the Overpass API), the map tiles, and the Chiang Mai district boundaries in `app/districts.geojson`. Map data is © OpenStreetMap contributors, licensed under the ODbL. See [openstreetmap.org](https://www.openstreetmap.org).
 - **Wikimedia Commons:** three sample shop photos. Authors and licences are listed in [app/web/public/vendor/shops/CREDITS.txt](app/web/public/vendor/shops/CREDITS.txt).
-- **MobileCLIP-S0:** the model files are in `app/web/public/vendor/models/`. The vendor folder has no licence text for the model, so check the model's licence before any public release.
+- **MobileCLIP-S0 (retained, inactive):** model files are in `app/web/public/vendor/models/`. The current app does not load them. Check the model licence before reactivating or publicly releasing it.
 - **Other libraries:** Leaflet (see [package.json](package.json)), Transformers.js and ONNX Runtime Web (in `app/web/public/vendor/transformers/`), and the fonts in `app/web/public/vendor/fonts/`.
 
 ## Team and competition

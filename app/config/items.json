@@ -1,7 +1,7 @@
 {
   "_co2_note": "co2_saved_g = grams of CO2e avoided when this item goes in the right bin. PLACEHOLDER estimates, not sourced: replace with a cited emissions factor before showing these numbers to judges.",
   "_weight_note": "weight_g = typical weight of one item in grams. PLACEHOLDER estimates, not measured: the admin dashboard shows weight only as 'estimated'. Replace with weights from the pilot bin audit.",
-  "_items_note": "Each item lists English text prompts the AI compares the camera image with ('a photo of \u2026' is added). Add prompts or items here; no retraining needed.",
+  "_items_note": "Item names and bin mappings seed the SQLite waste_types table. Prompt lists are retained for the inactive legacy classifier and are not served to the current manual-only app.",
   "items": {
     "plastic_bottle": {
       "bin": "recycle",

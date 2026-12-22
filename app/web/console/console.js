@@ -13,9 +13,10 @@ import overview from './admin/overview.js';
 import districts from './admin/districts.js';
 import reports from './admin/reports.js';
 import bins from './admin/bins.js';
+import wasteTypes from './admin/waste-types.js';
 import review from './admin/review.js';
 
-const TABS = [overview, districts, reports, bins, review];
+const TABS = [overview, districts, reports, bins, wasteTypes, review];
 const ALIASES = { alerts: 'reports', field: 'bins', station: 'review' };   // old links from before the tab rework
 let timer = null, current = null;
 

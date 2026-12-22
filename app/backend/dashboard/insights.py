@@ -10,6 +10,7 @@ from statistics import median
 from ..core.config import load_config
 from ..core.db import db
 from ..core.geo import OTHER_AREA, area_for
+from ..waste_types.types import merge_waste_types
 
 BLOCKING = ("full", "broken", "missing")
 DIVERTED = ("recycle", "organic")          # bins whose content is not sent to general waste
@@ -28,7 +29,7 @@ def _pct(a, b):
 
 def insights(days, sim):
     from ..scans.scans import needs_review_count   # imported here: scans imports districts from this domain (circular otherwise)
-    cfg = load_config()
+    cfg = merge_waste_types(load_config())
     rules = {"wrong_bin_min_checks": 5, "wrong_bin_below_pct": 60, "overdue_hours": 48, **cfg.get("dashboard", {})}
     items_cfg, bins_cfg = cfg["items"], list(cfg["bins"])
     now = datetime.now()

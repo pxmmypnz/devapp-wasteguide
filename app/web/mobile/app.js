@@ -1,13 +1,12 @@
-/* WasteGuide mobile app (v2): four tabs: Scan, Map, Rewards, Profile. This file wires the screens together.
+/* WasteGuide mobile app (v2): four tabs: Sort, Map, Rewards, Profile. This file wires the screens together.
    The work is in mobile/:
      state.js  shared state + helpers      strings/  text in every language, one file per area    geo.js  the user's location
      scan/     photo -> AI -> bin           map/      Leaflet + OpenStreetMap map, bin sheet, nearest bin
      report/   the problem report form, shown in the map's sheet */
-import { createClassifier } from '../ai/classifier.js';
 import { api, esc, store } from '../shared/api.js';
 import { icon } from '../shared/icons.js';
 import { $, S, t } from './state.js';
-import { initScan, renderScan, refreshAiLine, leaveScan } from './scan/scan.js';
+import { initScan, renderScan, leaveScan } from './scan/scan.js';
 import { initMap, enterMap, leaveMap, renderMapText, showMyReports } from './map/map.js';
 import { initReward, enterReward, renderRewardText } from './reward/reward.js';
 import { initProfile, enterProfile, renderProfileText } from './profile/profile.js';
@@ -81,12 +80,6 @@ function route() {
   chrome();
   initScan(); initMap(); initReward(); initProfile();
   ensureWallet().then(refreshPoints);   // every phone gets a wallet on first launch; the top bar shows its points
-  // Load the AI in the background; the scan screen waits for it only when a photo is taken.
-  S.aiReady = createClassifier(S.cfg).then(ai => { S.ai = ai; return ai; })
-    .catch(e => { console.error(e); S.ai = false; return null; })
-    .finally(refreshAiLine);
-  // Taught examples from staff (console > Review & teach) help the AI too.
-  S.aiReady.then(ai => ai && api('/api/examples').then(ex => ai.setExamples(ex)).catch(() => {}));
   addEventListener('hashchange', route);
   route();
 })();

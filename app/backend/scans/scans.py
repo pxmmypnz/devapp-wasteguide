@@ -7,15 +7,23 @@ from .examples import add_example
 from .rules import clean_embedding, clean_thumb, item_bin, needs_review, purge_photos
 from ..settings.settings import get_settings
 from ..wallet.visits import open_visit
+from ..waste_types.types import list_waste_types, merge_waste_types
 
 
 def create_scan(body, simulated=False, ts=None, point=None):
-    cfg = load_config()
+    cfg = merge_waste_types(load_config())
     item = body.get("item")
-    bin_ = item_bin(cfg, item, body.get("bin"))
     source = body.get("source", "camera")
     if source not in ("camera", "photo", "manual", "app"):
         raise ApiError(400, "bad source")
+    manual = body.get("manual") is True
+    if manual and source != "app":
+        raise ApiError(400, "manual selections must come from the mobile app")
+    if manual and any(body.get(field) is not None for field in ("confidence", "thumb", "embedding")):
+        raise ApiError(400, "manual selections do not accept classifier data or photos")
+    if manual and not any(x["key"] == item for x in list_waste_types()):
+        raise ApiError(400, "choose an active waste type")
+    bin_ = item_bin(cfg, item, body.get("bin"))
     app = source == "app"   # v2 mobile app: no station, no visit or points; the area comes from where the photo was taken
     lat, lng = clean_point(body.get("lat"), body.get("lng")) if app else (None, None)
     district = district_for(lat, lng) if app else None
@@ -39,10 +47,10 @@ def create_scan(body, simulated=False, ts=None, point=None):
             if visit["items"] >= int(cfg.get("max_point_items_per_visit", 5)):
                 pts = 0  # cap per visit, so re-waving items does not farm points
         cur = c.execute(
-            "INSERT INTO scans(ts,location,item,label,bin,confidence,source,points,simulated,thumb,embedding,scan_ms,visit_id,lat,lng,district)"
-            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO scans(ts,location,item,label,bin,confidence,source,points,simulated,thumb,embedding,scan_ms,visit_id,lat,lng,district,reviewed)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (ts, location, item, label, bin_, conf, source, pts, 1 if simulated else 0,
-             thumb, clean_embedding(body.get("embedding")), ms if source == "camera" else None, visit and visit["id"], lat, lng, district),
+             thumb, clean_embedding(body.get("embedding")), ms if source == "camera" else None, visit and visit["id"], lat, lng, district, 1 if manual else 0),
         )
         sid = cur.lastrowid
         if visit:
@@ -56,7 +64,7 @@ def create_scan(body, simulated=False, ts=None, point=None):
 
 def review_scan(sid, body, confirm=False):
     """Staff review: confirm the AI was right, or correct the item. Optionally teach the model."""
-    cfg = load_config()
+    cfg = merge_waste_types(load_config())
     with db() as c:
         s = c.execute("SELECT id,item,bin,thumb,embedding FROM scans WHERE id=?", (sid,)).fetchone()
         if not s:

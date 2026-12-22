@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS scans (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   ts TEXT NOT NULL,                 -- local time, ISO 8601
   location TEXT NOT NULL,
-  item TEXT NOT NULL,               -- key from config.items, as the AI (or visitor) decided
+  item TEXT NOT NULL,               -- key from a managed waste type (or a legacy AI scan)
   label TEXT,                       -- best matching prompt
   bin TEXT NOT NULL,                -- bin shown to the visitor
   corrected_bin TEXT,               -- set by staff review

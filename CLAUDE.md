@@ -1,7 +1,7 @@
 # WasteGuide v2 — CMU Zero-Waste Hackathon 2026
 
 ## What this project is
-Our team's entry for the **CMU Zero-Waste Hackathon 2026**. We are building **WasteGuide v2**: a **100% mobile application** that helps tourists sort their waste correctly. The user photographs an item, the AI says what it is and which bin it goes in, a map guides them to the nearest matching bin, and they can report a problem at that bin.
+Our team's entry for the **CMU Zero-Waste Hackathon 2026**. We are building **WasteGuide v2**: a **100% mobile application** that helps tourists sort their waste correctly. Visitors manually select a waste type, take a photo that stays on the device, find the nearest matching bin, and can report a problem at that bin.
 
 **v2 replaces the v1 concept.** v1 was a camera station mounted above bins (kiosk, LEDs, Raspberry Pi). That is dropped. There is **no hardware, no auto-sorting bin, no station**. The app works with the ordinary bins that already exist. The v1 code and docs stay on the `v1` / `main` branches.
 
@@ -46,7 +46,7 @@ Ties are decided by the jury on the criteria. Mind criteria 4 and 5: we have no 
 Today the competition is running (day 1 = 2 Dec 2026). Anything still missing for the forms, slides or Drive upload is urgent.
 
 ## The v2 user flow (core of the product)
-1. **Scan.** The user takes a **photo** (still capture, **not** real-time video, so the AI gets a sharp frame and is more accurate). Result screen: item name, confidence, big bin colour and icon. If confidence is low, ask the user to pick the bin or retake the photo.
+1. **Sort.** The user chooses a waste type from the staff-managed list, then takes a **still photo** for reference. The photo remains local; the current flow does not run AI or upload the image. The result shows the item name and mapped bin colour/icon.
 2. **Find the bin.** A map (Leaflet + OpenStreetMap) shows the user's position and the nearest bin that accepts that waste type, with distance and a "Directions" link that opens Google Maps for turn-by-turn.
 3. **Report a problem.** At a bin the user reports an issue: full, broken, missing, dirty, or wrong bin type. Optional photo and note. Location is filled in automatically. Reports show up on the staff dashboard with a status (open / in progress / resolved).
 
@@ -56,12 +56,12 @@ Today the competition is running (day 1 = 2 Dec 2026). Anything still missing fo
 - **Four bin types:** RECYCLE (yellow: bottles, cans), ORGANIC (green: food, peels), GENERAL (blue: everything else), HAZARDOUS (red: batteries, light bulbs and tubes, aerosol and spray cans, household chemicals). This follows the Thai four-colour scheme (green organic, yellow recyclable, blue general, red hazardous). Colors follow Thai bin conventions. A bin location on the map lists which types it accepts.
 - **Language-free UI:** icons and colors first, text second. Support at least TH / EN / CN / KR.
 - **Prototype = web app in a phone viewport** (mobile-first layout, touch-sized controls, works on a real phone via the local network).
-- Every scan and every report is logged (material, confidence, location, time) for a dashboard.
+- Every manual sort and every report is logged (material, location, time) for a dashboard; scan confidence is empty because no classifier is used.
 - Rewards (QR/points/partner shops) are an optional stretch. Don't build them before the three core flows work.
 
 ## What the prototype must show (MVP)
-1. Photo capture (camera or gallery) → classify into one of the 4 bins with a confidence score.
-2. A full-screen result (bin color, icon, item name, "Find nearest bin" button).
+1. Select an item type, capture/select a local-only photo, and map the item to one of the 4 bins without AI.
+2. A result screen (bin color, icon, item name, "Find nearest bin" button).
 3. A map with bin locations (seed data for the demo area), the user's position, the nearest matching bin and a route/directions link.
 4. A report form for a bin problem (type, optional photo and note, auto location), saved to the database.
 5. A simple staff web dashboard: scans per material, bin map with status, list of open reports.
@@ -71,10 +71,10 @@ Demo flow to aim for: photograph a bottle → "PLASTIC BOTTLE 96% → RECYCLE BI
 
 ## Suggested stack (adjust if the team prefers)
 - **App (prototype):** Vite web app, mobile-first, shown in a phone-sized viewport; PWA-ready.
-- **Vision:** reuse the v1 in-browser MobileCLIP-S0 first (offline, prompt-based, in `app/config.json`). If accuracy needs it, fine-tune YOLO/a classifier on trash datasets and serve it from the backend. One still image per scan makes a heavier model affordable.
+- **Classification (current Sprint 1):** manual-only selection from SQLite-backed waste types; the retained MobileCLIP code is not loaded by the app.
 - **Map (agreed 2026-12-02, changed same day):** Leaflet with OpenStreetMap tiles. **No Google Maps API, no API keys, no billing** (the team does not want to risk charges). The "Directions" button is only a link to Google Maps. Show the OSM attribution on the map. A walking route is not drawn (it would need a routing service); the map shows a straight line and a straight-line estimate.
 - **Bin locations:** real bins come from OpenStreetMap (`app/tools/import_osm_bins.py`) or are added/edited by staff in the console. Visitors can add bins they find on the map; these are labelled "Added by a user" and are unverified. Demo bins are labelled "Sample".
-- **Classification (agreed):** in-browser MobileCLIP-S0 on the captured photo, no cloud fallback. **Storage (agreed):** SQLite via the Python server.
+- **Classification (current):** no AI or cloud classification in the active sort flow. **Storage:** SQLite via the Python server.
 - **Backend/DB:** the existing Python server + SQLite, with new tables for bins and reports. Move to FastAPI/Postgres only if needed.
 - **Dashboard:** web app with charts (Chart.js / Recharts); the v1 console is the starting point.
 - Keep it runnable offline on one laptop for the demo (map tiles may need internet; cache or fall back to a static map image).
@@ -90,7 +90,7 @@ Demo flow to aim for: photograph a bottle → "PLASTIC BOTTLE 96% → RECYCLE BI
 - Better sorting and faster bin maintenance mean cleaner recyclables, which can be sold, giving the community income.
 
 ## Existing assets in this folder
-- `app/`: the mobile app (`app/web/app.*`, `app/web/mobile/`), staff console, Python backend and in-browser AI. The v1 kiosk is removed on `v2` (still on `main` / `v1`). The wallet and points are a v1 leftover (optional stretch).
+- `app/`: the mobile app (`app/web/app.*`, `app/web/mobile/`), staff console, Python backend and retained (inactive) in-browser classifier. The v1 kiosk is removed on `v2` (still on `main` / `v1`). The wallet and points are a v1 leftover (optional stretch).
 - `media/Recycle_Smart_Simulation.mp4`, `media/Recycle_Smart_Concept.png`, `media/Recycle_Smart_ZeroWaste.mp4`: **v1 station concept**, outdated for v2. Don't use in v2 material without redoing them.
 - `docs/`: the official handbook (PDF), the two filled forms (`1 Challenge identification.docx`, `2 Prototype Profile.docx`, **updated for v2 on 2 Dec 2026**), blank templates, and business-model docs (`business-model/`, still written for v1; update where they mention the station). Team ID/name, member names, signatures, date and place on the forms are still blank (the team fills them in on the day).
 
@@ -106,8 +106,8 @@ Demo flow to aim for: photograph a bottle → "PLASTIC BOTTLE 96% → RECYCLE BI
 
 ## Working notes for Claude
 - Work on the `v2` branch. Don't change v1 behaviour on `main` / `v1`.
-- Prioritise a working end-to-end demo (scan → map → report) over model accuracy. Get the existing model running on photos first, then improve.
-- Map detailed classes (bottle, can, cup, bag, peel, food…) to the 4 bins in one config file so it's easy to change.
+- Prioritise a working manual end-to-end demo (choose type → photo → nearest bin → report).
+- Staff manage waste types and their mapping to the four fixed bin types in the console; visitor suggestions require staff approval.
 - Any data shown on the dashboard or map before real use (bins, scans, reports) must be labelled "simulated" / "sample".
 - Design mobile-first; test in a phone-sized viewport.
 - The team communicates in Thai and English; code and comments in English.

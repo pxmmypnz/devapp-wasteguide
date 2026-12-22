@@ -15,27 +15,24 @@ Contents:
 - [Stop it, and live reload](#stop-it-and-live-reload)
 - [When something goes wrong](#when-something-goes-wrong)
 - [Branches](#branches)
-- [The AI](#the-ai)
+- [Legacy classifier](#legacy-classifier)
 - [Known limits](#known-limits)
 
 ## The flow
 
 v2 changes the concept. There is no camera station and no auto-sorting hardware any more. The app works with the ordinary bins already in place. For the hackathon prototype the app is a **web app shown in a phone-sized viewport**.
 
-1. **Scan.** The user takes a photo of the item (one still capture, not a live video feed, so the AI gets a sharp frame and is more accurate). The result shows the item, the confidence and the bin colour: yellow RECYCLE, green ORGANIC, blue GENERAL, red HAZARDOUS. If the AI is unsure, the user picks the bin or retakes the photo.
+1. **Sort.** The user selects an item from the managed list, then takes a photo for reference. The photo stays on the device; it is not uploaded or analyzed by AI. The item maps to yellow RECYCLE, green ORGANIC, blue GENERAL or red HAZARDOUS.
 2. **Find the bin.** A map (OpenStreetMap) shows the user's position and the nearest bin that takes this type of waste, with the distance, a line to the bin and a **Directions** button that opens Google Maps for turn-by-turn walking directions.
-3. **Check the bin.** After the AI names the item, the user photographs the bin they are about to use. The AI reads the bin's colour. A green screen with a ding means the bin matches (it shows the CO₂ saved and the share of today's items sorted correctly). A red screen with a buzz means the wrong bin, and the screen says which bin the item goes in.
-4. **Report a problem.** At a bin, the user can report an issue: full, broken, missing, dirty or wrong bin type, with an optional photo and note. The location is filled in automatically and the report appears on the staff dashboard.
+3. **Report a problem.** At a bin, the user can report an issue: full, broken, missing, dirty or wrong bin type, with an optional photo and note. The location is filled in automatically and the report appears on the staff dashboard.
 
-Icons and colours first, text second. Languages: TH / EN / 中文 / 한국어. Every scan and report is logged (material, confidence, location, time) for the dashboard.
+Icons and colours first, text second. Languages: TH / EN / 中文 / 한국어. Every manual sort and report is logged (material, location and time); manual sorts have no confidence score.
 
 ## Services used
 
-All real, no mock data.
-
 | Flow | Service | Key or account |
 |---|---|---|
-| Scan | MobileCLIP-S0 running **in the browser** on the photo (files in `app/web/public/vendor/`, works offline) | none |
+| Sorting | User selects a waste type; photo remains local and is not analyzed or uploaded | none |
 | Map | **Leaflet** (bundled from npm) with **OpenStreetMap** tiles from `tile.openstreetmap.org` | none |
 | Turn-by-turn | "Directions" is a plain link that opens the Google Maps app or website. Nothing from Google is loaded in the app. | none |
 | Bin locations | **OpenStreetMap** via the Overpass API (imported once), plus bins staff add in the console | none |
@@ -55,7 +52,7 @@ python3 app/tools/staff.py list                # show the accounts
 python3 app/tools/staff.py remove <username>   # delete an account and sign it out everywhere
 ```
 
-Sessions last 12 hours. After 8 failed sign-ins from one address, sign-in pauses for 15 minutes. The public app (the scan, the map, the report form and the visitor wallet) needs no sign-in. Staff-only: the review and dashboard data, bin editing, report status and report photos. Each route says `staff=True` or not in its domain's `routes.py` (`app/backend/<domain>/routes.py`).
+Sessions last 12 hours. After 8 failed sign-ins from one address, sign-in pauses for 15 minutes. The public app (sorting, the map, the report form and the visitor wallet) needs no sign-in. Staff-only: dashboard data, bin editing, waste-type management, suggestion review, report status and report photos. Each route says `staff=True` or not in its domain's `routes.py` (`app/backend/<domain>/routes.py`).
 
 ## Load real bins (once, needs internet)
 
@@ -85,15 +82,15 @@ npm start       # builds the pages and starts the server
 
 Open **http://localhost:8000/app** in Chrome or Safari on the laptop. It shows inside a phone frame (on a phone it fills the screen). Allow **location** when the browser asks. Staff console: **http://localhost:8000/console** (sign in with a staff account, see [Staff accounts](#staff-accounts)).
 
-**1 · Scan**
-1. Tap **Take photo**. On a laptop a viewfinder opens: hold up an item and press the round shutter. On a phone the camera app opens. Or use **Choose from gallery**.
-2. Expected: "Looking at your photo…", then a full-colour result with the item name, "% sure", the bin (yellow RECYCLE / green ORGANIC / blue GENERAL / red HAZARDOUS) and **Find the nearest bin**.
-3. Unsure photo (e.g. a blank wall): "Not sure. Which bin is it?" with the likeliest bins outlined. Pick one.
-4. Check: console > **Overview** counts the scan under the area where it was taken ("Other area" outside the four named spots). Unsure scans appear in **Review & teach**.
+**1 · Sort**
+1. Tap an item type (for example **Plastic bottle**), then take a photo or choose one from the gallery.
+2. Expected: the photo preview and selected item/bin. The photo stays on the device; the app does not load AI or send the photo to the server.
+3. Tap **Find the nearest bin**. The app logs the selected type and location metadata, then opens the map filtered to the matching bin type.
+4. Check: console > **Overview** counts the manual sort under the area where it was taken ("Other area" outside the four named spots).
 
 **2 · Find the bin**
-1. From a result tap **Find the nearest bin** (or the **Find bin** tab). The filter chip is set to that bin type.
-2. Expected: an OpenStreetMap map ("© OpenStreetMap contributors" at the top left) with your blue dot, bin pins in their bin colours, a dashed line to the nearest matching bin, and a card with walking minutes and distance (straight-line estimate), the types it takes and **Directions** (opens Google Maps with the walking route). Bins with an open full/broken/missing report are ranked after working ones, their pin is faded, and their card shows a red "Reported: Full" line.
+1. From the selected item, tap **Find the nearest bin**. The filter chip is set to the mapped bin type.
+2. Expected: an OpenStreetMap map ("© OpenStreetMap contributors" at the top left) with your blue dot, matching bin pins, a dashed line to the nearest suitable bin, and a card with walking minutes and distance (straight-line estimate), the types it takes and **Directions** (opens Google Maps with the walking route). Bins with an open full/broken/missing report are ranked after working ones.
 3. Tap another pin or a bin in "Other bins nearby" to select it.
 
 **3 · Report a problem**
@@ -121,11 +118,11 @@ Then open the `https://<laptop-ip>:8000/app` address the server prints. The phon
 | Page, styles, wiring | `app/web/mobile/app.html`, `app.css`, `ui.css`, `app.js` (shared: `app/web/shared/`) |
 | Screens | `app/web/mobile/scan/`, `map/` (Leaflet map), `report/`, `reward/`, `profile/` (each with its own `.css`) |
 | Location, text, shared state | `app/web/mobile/geo.js`, `strings/` (one file per area), `state.js` |
-| Backend | `app/backend/bins/`, `reports/`, `core/geo.py` (+ app scans in `scans/`) |
+| Backend | `app/backend/waste_types/`, `bins/`, `reports/`, `core/geo.py` (+ app scans in `scans/`) |
 | OSM import | `app/tools/import_osm_bins.py` |
 | Areas, map centre, import box | `app/config/places.json` (`location_areas`, `map_default_center`, `osm_import_bbox`) |
 
-New API: `GET /api/bins?lat=&lng=&type=&limit=`, `POST /api/bins`, `POST /api/bins/{id}`, `GET|POST /api/reports`, `GET /api/reports/{id}`, `POST /api/reports/{id}/status`, `GET /api/reports/{id}/photo`. `POST /api/scans` takes `source: "app"` with `lat`/`lng`.
+New API: `GET /api/waste-types`, staff-only `POST /api/waste-types` and `POST /api/waste-types/{key}`, public `POST /api/waste-type-suggestions` with staff review, `GET /api/bins?lat=&lng=&type=&limit=`, `POST /api/bins`, `POST /api/bins/{id}`, `GET|POST /api/reports`, `GET /api/reports/{id}`, `POST /api/reports/{id}/status`, `GET /api/reports/{id}/photo`. `POST /api/scans` logs the selected item with `source: "app"` and `manual: true`, plus `lat`/`lng` when available. Photos are never included.
 
 Any data shown before real use is labelled "simulated" or "sample".
 
@@ -144,7 +141,7 @@ For development, run `python3 app/server.py` (the API; build once with `npm run 
 | `Address already in use` | An old server is still running. Press `Ctrl+C` in its window, or use `PORT=8080 npm start`. |
 | Camera blocked | Allow the camera for the site in the browser, or use **Choose from gallery**. |
 | Map shows no pictures | The map tiles need internet. |
-| It guesses the wrong bin | In the console, open **Review & teach**, pick what the item really is, press **Save and teach**. It remembers. |
+| The map has no matching bin | Add/import a bin location that accepts the selected bin type, then retry. Sample locations can be loaded with `python3 app/tools/seed_sample_bins.py`. |
 | Start from zero | Stop the server, delete `app/data/recycle_smart.db`, start again (re-run the bin import). |
 
 ## Branches
@@ -152,21 +149,15 @@ For development, run `python3 app/server.py` (the API; build once with `npm run 
 - `main` and `v1`: the camera-station concept (kiosk).
 - `v2`: this concept (mobile app). The kiosk is removed on this branch.
 
-## The AI
+## Legacy classifier
 
-- **Model:** MobileCLIP-S0, run inside the browser (works offline; files are in `app/web/public/vendor/`, about 108 MB).
-- **How it decides:** it compares the photo with short descriptions of each item in `app/config/items.json` (`"prompts"`), e.g. `"a towel with a printed picture"`. To handle a new item, add an item or a prompt there and reload the app. No training needed.
-- **Teach it:** corrections in **Review & teach** are stored as examples; the app uses them on the next load. Remove examples under **AI** in the console.
-- **Thresholds** in `app/config/ai.json`: `manual_scan_min` (below this the app asks the user to pick a bin), `review_below` (below this a scan goes to Review & teach), `teach_similarity`.
-
-Test on 24 photos (a small spot check, not a labelled test set): old MobileNet ~5 right, **MobileCLIP-S0 22 right (24 of 24 bins)**, including towels with printed pictures.
+The MobileCLIP-S0 assets and classifier code remain in the repository for historical work, but the current app does not load them. Waste-type names and bin mappings are seeded from `app/config/items.json` into SQLite. Staff manage active types in the console; visitors can suggest additions for approval. Existing historical AI scans and the review tab are retained, but they are not part of the manual sorting flow.
 
 ## Known limits
 
-- Dirty, crushed or half-hidden items get lower confidence; those go to the user's bin picker and the review list.
+- Manual sorting depends on the visitor choosing the correct item; no classifier confidence is produced.
 - Staff accounts are local to the database. Sign-in is only as safe as the HTTPS in front of the server: set `SSL_CERT` and `SSL_KEY` (or `COOKIE_SECURE=1`) so the session cookie is sent only over HTTPS.
 - The visitor wallet and its points are v1 leftovers and are not protected. The app's own-report list (`/api/reports?ids=`) is public, so anyone who knows a report number can read that report. Accounts for visitors would fix that.
-- The bin check reads the bin's colour through the same in-browser model as the item scan. It has not been tested on real bins; the CO₂ figures in `app/config/items.json` are placeholders until they are sourced.
-- Partner shops are samples. The wallet page (`app/web/wallet/wallet.html`) is an older v1 page. Points are earned in the v2 app for correct bin checks (10 per check, up to 100 a day per wallet).
+- The visitor wallet and partner shops are optional legacy/stretch features. Sample data must remain labelled as sample.
 - The map shows a straight line to the bin; real walking directions open in Google Maps.
 - OpenStreetMap's free tile server is for light use only.

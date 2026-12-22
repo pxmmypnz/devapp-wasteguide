@@ -38,7 +38,7 @@ function render() {
   $('#bCount').textContent = `· ${on.length} active`;
   const rows = [...all].sort((a, b) => (b.active - a.active) || (b.blocked - a.blocked) || (b.open_issues.length - a.open_issues.length) || a.id - b.id);
   $('#bRows').innerHTML = rows.length ? rows.map(b => `<div class="brow ${b.active ? '' : 'off'}">
-    <div><b>${esc(b.name)}</b> <span class="mute">#${b.id}</span><div class="m">${b.source === 'osm' ? 'OpenStreetMap' : 'staff'}${b.open_issues.length ? ` · <span class="bad">${esc(b.open_issues.map(i => PROBLEMS[i] || i).join(', '))}</span>` : ''}${mapLink(b.lat, b.lng)}</div></div>
+    <div><b>${esc(b.name)}</b> <span class="mute">#${b.id}</span><div class="m">${b.source === 'osm' ? 'OpenStreetMap' : b.source === 'sample' ? 'Sample (simulated)' : b.source === 'user' ? 'Added by a user' : 'Staff'}${b.open_issues.length ? ` · <span class="bad">${esc(b.open_issues.map(i => PROBLEMS[i] || i).join(', '))}</span>` : ''}${mapLink(b.lat, b.lng)}</div></div>
     <div class="tps">${Object.entries(C.cfg.bins).map(([k, x]) => `<button data-id="${b.id}" data-t="${k}" aria-pressed="${b.types.includes(k)}" style="background:${x.color};color:${x.ink}" title="Toggle ${esc(x.name.en)}">${esc(x.name.en)}</button>`).join('')}</div>
     <button class="btn ghost" data-act="${b.id}">${b.active ? 'Hide' : 'Show'}</button></div>`).join('')
     : '<p class="empty" style="padding:14px">No bins yet. Import them from OpenStreetMap or add them on the right.</p>';

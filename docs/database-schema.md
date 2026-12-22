@@ -16,6 +16,24 @@ erDiagram
     INTEGER active
   }
 
+  WASTE_TYPES {
+    TEXT key PK
+    TEXT name
+    TEXT bin_type
+    TEXT icon
+    INTEGER active
+  }
+
+  WASTE_TYPE_SUGGESTIONS {
+    INTEGER id PK
+    TEXT name
+    TEXT bin_type
+    TEXT note
+    TEXT status
+    TEXT created
+    TEXT reviewed
+  }
+
   REPORTS {
     INTEGER id PK
     INTEGER bin_id
@@ -117,9 +135,15 @@ The lines show logical references used by the application; the current SQLite
 schema does not declare foreign-key constraints. For example, `reports.bin_id`
 can be empty when someone reports a place without an existing bin.
 
-`item`, `bin`, `expected_bin`, `seen_bin`, `types`, and `shop_id` are keys from
-JSON configuration under `app/config/`, not separate database tables. Report
-photos are stored as files; the database stores their file names.
+Waste types are stored in `waste_types`; each one maps to one of the four fixed
+bin types. A bin location stores the bin types it accepts in `bins.types`, so
+the mapping is checked by matching the `waste_types.bin_type` key against the
+values in `bins.types`, rather than a declared SQLite foreign key.
+`expected_bin`, `seen_bin`, `types`, and `shop_id` still use configured keys.
+Visitor suggestions are separate from active waste types until staff approve
+them by creating a type. Report photos are stored as files; the database stores
+their file names. Sorting photos are kept on the visitor's device and are not
+stored.
 
 Tables are created and migrated by `app/backend/core/db.py`; each domain's
 schema is defined in its `app/backend/<domain>/__init__.py`.

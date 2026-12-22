@@ -2,6 +2,6 @@
 
 Each domain package exports: SCHEMA (str), MIGRATIONS (list), ROUTES (list of core.http.Route).
 Order matters only for MIGRATIONS (run in this order) and for routes with the same method and path (first wins)."""
-from .. import bins, checks, dashboard, demo, reports, scans, settings, staff, wallet
+from .. import bins, checks, dashboard, demo, reports, scans, settings, staff, wallet, waste_types
 
-DOMAINS = [scans, bins, reports, checks, dashboard, staff, settings, wallet, demo]
+DOMAINS = [scans, bins, reports, checks, dashboard, staff, settings, wallet, demo, waste_types]

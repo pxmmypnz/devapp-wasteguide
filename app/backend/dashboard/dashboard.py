@@ -3,13 +3,14 @@ from datetime import datetime, timedelta
 
 from ..core.config import load_config
 from ..core.db import db
+from ..waste_types.types import merge_waste_types
 from .districts import all_districts
 
 BLOCKING = ("full", "broken", "missing")
 
 
 def dashboard(days, sim):
-    cfg = load_config()
+    cfg = merge_waste_types(load_config())
     rules = {"wrong_bin_min_checks": 5, "wrong_bin_below_pct": 50, "problem_open_reports": 3, **cfg.get("dashboard", {})}
     since = (datetime.now() - timedelta(days=days)).isoformat(timespec="seconds")
     simw = "" if sim else " AND simulated=0"

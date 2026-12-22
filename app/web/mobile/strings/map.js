@@ -10,6 +10,7 @@ export const MAP = {
   report_here: { en: 'Report a problem here', th: 'แจ้งปัญหาที่นี่', zh: '在此报告问题', ko: '여기서 문제 신고' },
   others: { en: 'Other bins nearby', th: 'ถังอื่นใกล้ ๆ', zh: '附近其他垃圾桶', ko: '근처의 다른 통' },
   loc_off: { en: 'Turn on location to find the bin nearest to you.', th: 'เปิดตำแหน่งเพื่อหาถังที่ใกล้คุณที่สุด', zh: '开启定位以查找离你最近的垃圾桶', ko: '위치를 켜면 가장 가까운 통을 찾아요' },
+  loc_enable_nearest: { en: 'Enable location to select the nearest matching bin.', th: 'เปิดตำแหน่งเพื่อเลือกถังประเภทเดียวกันที่ใกล้ที่สุด', zh: '开启定位以选择最近的对应垃圾桶。', ko: '위치를 켜면 가장 가까운 종류별 통을 선택합니다.' },
   loc_retry: { en: 'Use my location', th: 'ใช้ตำแหน่งของฉัน', zh: '使用我的位置', ko: '내 위치 사용' },
   loc_from_center: { en: 'Distances are from the city centre until your location is on.', th: 'ระยะทางนับจากใจกลางเมือง จนกว่าจะเปิดตำแหน่ง', zh: '开启定位前，距离按市中心计算', ko: '위치를 켜기 전에는 시내 중심 기준 거리예요' },
   no_bins_all: { en: 'No bins have been registered nearby yet.', th: 'ยังไม่มีถังขยะที่ลงทะเบียนไว้แถวนี้', zh: '附近还没有登记任何垃圾桶', ko: '근처에 등록된 쓰레기통이 아직 없어요' },

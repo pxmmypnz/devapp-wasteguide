@@ -36,11 +36,11 @@ def stats(days, include_sim):
         n_examples = c.execute("SELECT COUNT(*) n FROM examples").fetchone()["n"]
         last = c.execute("SELECT ts FROM scans WHERE simulated=0 ORDER BY id DESC LIMIT 1").fetchone()
         redeemed = c.execute("SELECT COUNT(*) n FROM redemptions").fetchone()["n"]
-        # Insights for the dashboard (Track 1: what tourists throw away, where, and how well the station copes).
+        # Insights for the dashboard: what visitors sort, where, and with what confidence.
         top = {}
         for r in q(f"SELECT location l, {eff_item} item, COUNT(*) n FROM scans {where} GROUP BY l, item ORDER BY l, n DESC, item"):
             top.setdefault(r["l"], {"location": r["l"], "item": r["item"], "n": r["n"]})
-        u = q(f"SELECT COALESCE(SUM(source='manual' OR confidence IS NULL OR confidence<{float(cfg['review_below'])}),0) unsure,"
+        u = q(f"SELECT COALESCE(SUM(source='manual' OR (confidence IS NULL AND reviewed=0) OR confidence<{float(cfg['review_below'])}),0) unsure,"
               f" COALESCE(SUM(reviewed=1),0) reviewed FROM scans {where}")[0]
         vis = c.execute("SELECT COUNT(*) n, AVG(items) avg_items, COALESCE(SUM(claimed_by IS NOT NULL),0) claimed"
                         " FROM visits WHERE substr(started,1,10)>=?", (start,)).fetchone()  # visits are real scans only
