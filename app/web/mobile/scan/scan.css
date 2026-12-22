@@ -85,6 +85,8 @@
 .r-bin svg{width:132px;height:132px;stroke-width:1.6;margin-inline:auto}   /* base.css sets svg{display:block}, so centre it explicitly */
 .r-name{overflow-wrap:anywhere;font-size:clamp(40px,12vw,64px);line-height:.95;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
 .r-put{margin:0;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.hazard-help{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;padding:12px;border-radius:14px;background:#fff;color:#6B1B12;font-size:16px;line-height:1.4;text-align:left}
+.hazard-help svg{width:22px;height:22px;flex:none}
 .r-put.r-stat{font-size:17px;font-weight:600;margin-top:6px}
 .outcome .r-name{text-transform:none;font-size:clamp(30px,9vw,52px);overflow-wrap:anywhere}
 .outcome .r-put{font-size:18px;overflow-wrap:anywhere}   /* long translated lines wrap instead of running off the screen */

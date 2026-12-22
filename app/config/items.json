@@ -263,6 +263,57 @@
         "a bottle of household cleaner"
       ]
     },
+    "power_bank": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "battery",
+      "name": {
+        "en": "Power bank / rechargeable battery",
+        "th": "พาวเวอร์แบงก์ / แบตเตอรี่แบบชาร์จได้",
+        "zh": "充电宝 / 充电电池",
+        "ko": "보조 배터리 / 충전식 배터리"
+      },
+      "prompts": [
+        "a portable phone power bank",
+        "a lithium-ion power bank",
+        "a rechargeable battery pack",
+        "a loose rechargeable lithium battery"
+      ]
+    },
+    "household_chemical": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "spray",
+      "name": {
+        "en": "Household chemical",
+        "th": "สารเคมีในครัวเรือน",
+        "zh": "家用化学品",
+        "ko": "가정용 화학제품"
+      },
+      "prompts": [
+        "a bottle of household bleach",
+        "a bottle of drain cleaner",
+        "a household chemical container",
+        "a bottle of paint thinner"
+      ]
+    },
+    "pesticide": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "spray",
+      "name": {
+        "en": "Pesticide / insecticide",
+        "th": "ยาฆ่าแมลง / ยากำจัดศัตรูพืช",
+        "zh": "农药 / 杀虫剂",
+        "ko": "농약 / 살충제"
+      },
+      "prompts": [
+        "a pesticide bottle",
+        "an insecticide spray can",
+        "a container of weed killer",
+        "a pesticide container"
+      ]
+    },
     "unknown": {
       "bin": null,
       "icon": "unknown",

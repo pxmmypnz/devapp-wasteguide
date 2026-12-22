@@ -12,5 +12,7 @@ export const PROFILE = {
   pf_note: { en: 'Saved on this phone only.', th: 'เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น', zh: '仅保存在此手机上。', ko: '이 휴대폰에만 저장돼요.' },
   pf_trash: { en: 'Trash sorted', th: 'ขยะที่คัดแยกแล้ว', zh: '已分类的垃圾', ko: '분리한 쓰레기' },
   pf_none: { en: 'Nothing sorted in this period yet.', th: 'ยังไม่มีการคัดแยกในช่วงนี้', zh: '这段时间还没有分类记录', ko: '이 기간에 분리한 기록이 아직 없어요' },
-  pf_period: { en: 'Period', th: 'ช่วงเวลา', zh: '时间范围', ko: '기간' }
+  pf_period: { en: 'Period', th: 'ช่วงเวลา', zh: '时间范围', ko: '기간' },
+  pf_kids_mode: { en: 'Kids mode', th: 'โหมดสำหรับเด็ก', zh: '儿童模式', ko: '어린이 모드' },
+  pf_kids_hint: { en: 'Bigger buttons and simpler scan tips.', th: 'ปุ่มใหญ่ขึ้นและคำแนะนำที่เข้าใจง่าย', zh: '更大的按钮和更简单的提示', ko: '더 큰 버튼과 쉬운 안내를 보여 줘요' }
 };
