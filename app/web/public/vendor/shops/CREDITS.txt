@@ -1,0 +1,5 @@
+Shop photos (sample partner shops). Each is a generic picture of that kind of place, not of the named shop.
+
+nimman-cafe.jpg: 'Thai Red Ice Milk Tea - Siam Siam', CC0 (public domain dedication). https://commons.wikimedia.org/wiki/File:Thai_Red_Ice_Milk_Tea_-_Siam_Siam_2024-07-31.jpg
+night-bazaar-stall.jpg: 'Chiang Mai Night Bazaar1', public domain. https://commons.wikimedia.org/wiki/File:Chiang_Mai_Night_Bazaar1.jpg
+old-city-tea-house.jpg: 'Cha Thai Bingsu or (Bingsu Thai milk tea)', CC BY 2.0 (Wikimedia Commons). https://commons.wikimedia.org/wiki/File:Cha_Thai_Bingsu_or_(Bingsu_Thai_milk_tea)_(39921385751).jpg

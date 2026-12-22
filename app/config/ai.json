@@ -1,0 +1,16 @@
+{
+  "model": "Xenova/mobileclip_s0",
+  "_thresholds_note": "Confidence is 0..1. Auto-scan needs auto_scan_threshold on auto_scan_frames frames in a row. Below manual_scan_min the app asks the user which bin. A taught example wins when its similarity is at least teach_similarity. loop_ms is the pause between camera frames. The camera keeps scanning while a result is on screen, so the next item switches straight over.",
+  "auto_scan_threshold": 0.6,
+  "auto_scan_frames": 2,
+  "loop_ms": 60,
+  "manual_scan_min": 0.45,
+  "_unsure_note": "If an item stays in view for unsure_after_ms without a confident answer, the app asks the user and highlights the two likeliest bins. The question closes after unsure_seconds.",
+  "unsure_after_ms": 1500,
+  "unsure_seconds": 8,
+  "review_below": 0.6,
+  "teach_similarity": 0.86,
+  "result_seconds": 3,
+  "_check_note": "bin_check_min: how sure the AI must be about the bin in the photo before it judges the sorting. check_prompts describe each bin for that photo.",
+  "bin_check_min": 0.5
+}

@@ -1,0 +1,28 @@
+/* Scan screen text (photo, camera, result, unsure). Each key: { en, th, zh, ko }; {x} is filled in by t(). */
+export const SCAN = {
+  scan_h: { en: 'Which bin does it go in?', th: 'ขยะนี้ทิ้งถังไหน?', zh: '这个垃圾该扔哪个桶？', ko: '어느 통에 버릴까요?' },
+  scan_sub: { en: 'Take one clear photo of the item.', th: 'ถ่ายรูปขยะให้ชัด 1 รูป', zh: '给物品拍一张清晰的照片', ko: '물건을 선명하게 한 장 찍어 주세요' },
+  take_photo: { en: 'Take photo', th: 'ถ่ายรูป', zh: '拍照', ko: '사진 찍기' },
+  flip_cam: { en: 'Switch camera', th: 'สลับกล้อง', zh: '切换摄像头', ko: '카메라 전환' },
+  from_gallery: { en: 'Choose from gallery', th: 'เลือกจากคลังรูป', zh: '从相册选择', ko: '앨범에서 선택' },
+  ai_loading: { en: 'Starting the AI… (first time takes a few seconds)', th: 'กำลังเปิด AI… (ครั้งแรกใช้เวลาสักครู่)', zh: '正在启动 AI…（首次需要几秒）', ko: 'AI 시작 중… (처음엔 몇 초 걸려요)' },
+  ai_ready: { en: 'AI ready · works offline', th: 'AI พร้อม · ใช้ได้แม้ไม่มีเน็ต', zh: 'AI 已就绪 · 可离线使用', ko: 'AI 준비 완료 · 오프라인 가능' },
+  ai_failed: { en: 'The AI could not start. You can still pick the bin yourself.', th: 'เปิด AI ไม่ได้ เลือกถังเองได้', zh: 'AI 无法启动，你仍可自己选择垃圾桶', ko: 'AI를 시작할 수 없어요. 직접 통을 고를 수 있어요' },
+  shutter: { en: 'Take the photo', th: 'กดถ่าย', zh: '拍摄', ko: '촬영' },
+  cancel: { en: 'Cancel', th: 'ยกเลิก', zh: '取消', ko: '취소' },
+  aim: { en: 'Fill the frame with the item', th: 'ให้ขยะเต็มกรอบ', zh: '让物品占满取景框', ko: '물건이 화면을 채우게 하세요' },
+  analysing: { en: 'Looking at your photo…', th: 'กำลังดูรูปของคุณ…', zh: '正在识别照片…', ko: '사진을 확인하는 중…' },
+  sure: { en: '{n}% sure', th: 'มั่นใจ {n}%', zh: '把握 {n}%', ko: '확신도 {n}%' },
+  put: { en: 'Put it in the {c} bin', th: 'ทิ้งลงถัง{c}', zh: '请投入{c}垃圾桶', ko: '{c} 통에 버려 주세요' },
+  find_bin: { en: 'Find the nearest bin', th: 'หาถังที่ใกล้ที่สุด', zh: '查找最近的垃圾桶', ko: '가장 가까운 통 찾기' },
+  scan_again: { en: 'Scan another item', th: 'สแกนชิ้นต่อไป', zh: '扫描下一件', ko: '다른 물건 스캔' },
+  unsure_h: { en: 'Not sure. Which bin is it?', th: 'ไม่แน่ใจ ช่วยเลือกถังให้หน่อย', zh: '无法确定，属于哪个垃圾桶？', ko: '잘 모르겠어요. 어느 통인가요?' },
+  likely: { en: 'Likely: {i}', th: 'น่าจะเป็น: {i}', zh: '可能是：{i}', ko: '아마도: {i}' },
+  retake: { en: 'Retake photo', th: 'ถ่ายใหม่', zh: '重新拍照', ko: '다시 찍기' },
+  general_hint: { en: 'Anything else, or dirty items', th: 'อื่น ๆ หรือของที่สกปรก', zh: '其他或脏污物品', ko: '그 외 또는 더러운 물건' },
+  learned: { en: 'Recognised from a taught example', th: 'จำได้จากตัวอย่างที่สอนไว้', zh: '根据已学习的样本识别', ko: '학습한 예시로 인식' },
+  saved_off: { en: 'Could not save this scan (offline?). The answer is still right.', th: 'บันทึกการสแกนไม่ได้ (ออฟไลน์?) แต่คำตอบยังถูกต้อง', zh: '无法保存本次扫描（离线？），结果仍然有效', ko: '스캔을 저장하지 못했어요(오프라인?). 결과는 맞아요' },
+  cam_blocked: { en: 'Camera blocked. Allow camera access in the browser, or choose a photo.', th: 'กล้องถูกบล็อก อนุญาตกล้องในเบราว์เซอร์ หรือเลือกรูป', zh: '摄像头被阻止。请在浏览器中允许，或选择照片', ko: '카메라가 차단됐어요. 브라우저에서 허용하거나 사진을 고르세요' },
+  trash_types: { en: 'Trash types', th: 'ประเภทขยะ', zh: '垃圾类型', ko: '쓰레기 종류' },
+  points_earned: { en: '+{n} points', th: '+{n} แต้ม', zh: '+{n} 积分', ko: '+{n} 포인트' }
+};

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteGuide · Staff console</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/vendor/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/vendor/brand/icon-180.png">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/vendor/fonts/inter.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/console/console.css">
+</head>
+<body>
+<!-- Shell only. Each tab's markup lives in its module in admin/ and is added by console.js. -->
+<div class="shell">
+  <nav class="side" aria-label="Console">
+    <div class="brand"><img id="logo" class="brand-img" src="/vendor/brand/icon-64.png" alt="" width="32" height="32">WasteGuide</div>
+    <div id="tabs" class="tabs"></div>
+    <a class="out" href="/app" aria-label="Open mobile app" target="_blank"><span class="out-long">Open mobile app</span><span class="out-short">App</span> <span id="extIcon2"></span></a>
+    <div class="who"><span id="who"></span><button type="button" id="signOut" class="link-btn" hidden>Sign out</button></div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+<div class="signin" id="signin" hidden>
+  <form class="signin-card" id="signinForm">
+    <h1>Staff sign in</h1>
+    <p class="sub">Use the account your team lead created for you.</p>
+    <label class="field">Username<input id="sUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field">Password<input id="sPass" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="sErr" role="alert" hidden></p>
+    <button class="btn-primary" type="submit">Sign in</button>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/console/console.js"></script>
+</body>
+</html>

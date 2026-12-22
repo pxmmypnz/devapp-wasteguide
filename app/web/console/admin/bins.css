@@ -1,0 +1,9 @@
+/* Bins tab: bin rows, type toggles and the add-bin form. */
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line2);font-size:15px}
+.brow .m{font-size:13px;color:var(--mute)}
+.brow .tps{display:flex;gap:4px}.brow .tps button{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;opacity:.5}
+.brow .tps button[aria-pressed=true]{opacity:1;border-color:transparent}
+.brow.off{opacity:.5}
+.checks{display:flex;gap:8px;flex-wrap:wrap}.checks label{display:flex;gap:6px;align-items:center;font-weight:600}
+.ll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bRows{max-height:520px;overflow:auto}

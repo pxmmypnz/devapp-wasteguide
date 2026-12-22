@@ -1,0 +1,247 @@
+{
+  "bins": {
+    "recycle": {
+      "color": "#FFC72C",
+      "ink": "#1A1400",
+      "tint": "#FFF1C2",
+      "tint_ink": "#6B4E00",
+      "name": {
+        "en": "RECYCLE",
+        "th": "รีไซเคิล",
+        "zh": "可回收",
+        "ko": "재활용"
+      },
+      "hint": {
+        "en": "Bottles · Cans · Cartons",
+        "th": "ขวด · กระป๋อง · กล่อง",
+        "zh": "瓶 · 罐 · 纸盒",
+        "ko": "병 · 캔 · 종이팩"
+      },
+      "colour_name": {
+        "en": "yellow",
+        "th": "สีเหลือง",
+        "zh": "黄色",
+        "ko": "노란색"
+      },
+      "check_prompts": [
+        "a yellow recycling bin",
+        "a yellow bin with a recycling symbol",
+        "a yellow waste bin"
+      ],
+      "icons": [
+        "bottle",
+        "can",
+        "carton"
+      ],
+      "chips": [
+        {
+          "icon": "bottle",
+          "name": {
+            "en": "Bottle",
+            "th": "ขวด",
+            "zh": "瓶子",
+            "ko": "병"
+          }
+        },
+        {
+          "icon": "can",
+          "name": {
+            "en": "Can",
+            "th": "กระป๋อง",
+            "zh": "易拉罐",
+            "ko": "캔"
+          }
+        },
+        {
+          "icon": "carton",
+          "name": {
+            "en": "Carton",
+            "th": "กล่อง",
+            "zh": "纸盒",
+            "ko": "종이팩"
+          }
+        }
+      ]
+    },
+    "organic": {
+      "color": "#1FA463",
+      "ink": "#04170C",
+      "tint": "#D9F2E3",
+      "tint_ink": "#0B4F2C",
+      "name": {
+        "en": "ORGANIC",
+        "th": "เศษอาหาร",
+        "zh": "厨余",
+        "ko": "음식물"
+      },
+      "hint": {
+        "en": "Food · Peels · Leaves",
+        "th": "อาหาร · เปลือก · ใบไม้",
+        "zh": "食物 · 果皮 · 树叶",
+        "ko": "음식 · 껍질 · 잎"
+      },
+      "colour_name": {
+        "en": "green",
+        "th": "สีเขียว",
+        "zh": "绿色",
+        "ko": "초록색"
+      },
+      "check_prompts": [
+        "a green food waste bin",
+        "a green compost bin",
+        "a green waste bin"
+      ],
+      "icons": [
+        "sprout",
+        "food"
+      ],
+      "chips": [
+        {
+          "icon": "food",
+          "name": {
+            "en": "Food",
+            "th": "อาหาร",
+            "zh": "剩饭菜",
+            "ko": "음식"
+          }
+        },
+        {
+          "icon": "peel",
+          "name": {
+            "en": "Peel",
+            "th": "เปลือกผลไม้",
+            "zh": "果皮",
+            "ko": "껍질"
+          }
+        }
+      ]
+    },
+    "general": {
+      "color": "#2F6FEB",
+      "ink": "#FFFFFF",
+      "tint": "#E0E9FD",
+      "tint_ink": "#1B4FBF",
+      "name": {
+        "en": "GENERAL",
+        "th": "ขยะทั่วไป",
+        "zh": "其他垃圾",
+        "ko": "일반"
+      },
+      "hint": {
+        "en": "Bags · Cups · Foam · Tissue",
+        "th": "ถุง · แก้ว · โฟม · ทิชชู่",
+        "zh": "袋 · 杯 · 泡沫 · 纸巾",
+        "ko": "봉지 · 컵 · 스티로폼 · 휴지"
+      },
+      "colour_name": {
+        "en": "blue",
+        "th": "สีน้ำเงิน",
+        "zh": "蓝色",
+        "ko": "파란색"
+      },
+      "check_prompts": [
+        "a blue trash bin",
+        "a blue waste bin",
+        "a blue general waste bin"
+      ],
+      "icons": [
+        "bag",
+        "cup",
+        "foam"
+      ],
+      "chips": [
+        {
+          "icon": "bag",
+          "name": {
+            "en": "Bag",
+            "th": "ถุง",
+            "zh": "塑料袋",
+            "ko": "봉지"
+          }
+        },
+        {
+          "icon": "cup",
+          "name": {
+            "en": "Cup",
+            "th": "แก้ว",
+            "zh": "杯子",
+            "ko": "컵"
+          }
+        },
+        {
+          "icon": "foam",
+          "name": {
+            "en": "Foam",
+            "th": "โฟม",
+            "zh": "泡沫盒",
+            "ko": "스티로폼"
+          }
+        }
+      ]
+    },
+    "hazardous": {
+      "color": "#D32F2F",
+      "ink": "#FFFFFF",
+      "tint": "#FDE2E0",
+      "tint_ink": "#8A1F12",
+      "name": {
+        "en": "HAZARDOUS",
+        "th": "อันตราย",
+        "zh": "有害垃圾",
+        "ko": "유해"
+      },
+      "hint": {
+        "en": "Batteries · Bulbs · Aerosols",
+        "th": "ถ่าน · หลอดไฟ · สเปรย์",
+        "zh": "电池 · 灯管 · 喷雾罐",
+        "ko": "건전지 · 형광등 · 스프레이"
+      },
+      "colour_name": {
+        "en": "red",
+        "th": "สีแดง",
+        "zh": "红色",
+        "ko": "빨간색"
+      },
+      "check_prompts": [
+        "a red hazardous waste bin",
+        "a red bin with a warning symbol",
+        "a red waste bin"
+      ],
+      "icons": [
+        "hazard",
+        "battery",
+        "bulb",
+        "spray"
+      ],
+      "chips": [
+        {
+          "icon": "battery",
+          "name": {
+            "en": "Battery",
+            "th": "ถ่าน",
+            "zh": "电池",
+            "ko": "건전지"
+          }
+        },
+        {
+          "icon": "bulb",
+          "name": {
+            "en": "Bulb",
+            "th": "หลอดไฟ",
+            "zh": "灯管",
+            "ko": "형광등"
+          }
+        },
+        {
+          "icon": "spray",
+          "name": {
+            "en": "Spray",
+            "th": "สเปรย์",
+            "zh": "喷雾罐",
+            "ko": "스프레이"
+          }
+        }
+      ]
+    }
+  }
+}

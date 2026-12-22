@@ -1,0 +1,16 @@
+{
+  "name": "waste-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && python3 app/server.py"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

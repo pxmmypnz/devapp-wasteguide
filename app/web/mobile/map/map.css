@@ -1,0 +1,74 @@
+/* Map screen: the Leaflet map, filter chips, locate button, the bottom sheet with the bin card, the report-here button
+   and the map markers. */
+.map-wrap{position:absolute;inset:0}
+.lmap{position:absolute;inset:0;background:#E5E9E3;font:inherit;z-index:0}
+/* Leaflet controls: attribution under the filter chips (the bottom sheet covers the bottom), zoom under the locate button */
+.lmap .leaflet-top.leaflet-left{top:54px}
+.lmap .leaflet-control-attribution{font-size:11px;background:rgba(255,255,255,.85);border-radius:6px;padding:1px 6px;margin:0 0 0 10px}
+.lmap .leaflet-control-zoom{border:0;box-shadow:0 2px 8px rgba(0,0,0,.2);border-radius:12px;overflow:hidden;margin-right:12px}
+.lmap .leaflet-control-zoom a{width:46px;height:40px;line-height:40px;font-size:20px;color:var(--ink)}
+.rs-pin,.rs-me{background:none;border:0}
+.chips-bar,.fab,.sheet{z-index:500}
+.chips-bar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips-bar button{flex:none;height:38px;border-radius:19px;border:0;background:#fff;padding:0 14px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  display:flex;align-items:center;gap:6px}
+.chips-bar button::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--c)}
+.chips-bar button[aria-pressed=true]{background:var(--c);color:var(--ink)}
+.chips-bar button[aria-pressed=true]::before{background:var(--ink)}
+.fab{position:absolute;right:12px;top:58px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;color:var(--blue)}
+.fab svg{width:24px}
+/* The locate and report buttons sit at the bottom right, just above the sheet (map.js keeps --sh = sheet height), so they
+   stay visible (when the sheet is tall the three stack under the filter chips: locate, report, add) and in thumb reach when the sheet grows. The first rule overrides .fab's top:58px. */
+.map-wrap .fab{top:auto;bottom:min(calc(var(--sh,200px) + 12px),calc(100% - 248px));width:56px;height:56px}
+.map-wrap .fab svg{width:28px;height:28px}
+.spot-btn{position:absolute;right:12px;bottom:min(calc(var(--sh,200px) + 80px),calc(100% - 180px));z-index:500;width:56px;height:56px;
+  border:0;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;padding:0;
+  box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.spot-btn svg{width:28px;height:28px;transform:translate(0.75px,1.2px)}   /* the flag's visual weight (the cloth) sits high and left in its box: nudge the icon so its ink centre is in the circle centre */
+.add-btn{position:absolute;right:12px;bottom:min(calc(var(--sh,200px) + 148px),calc(100% - 112px));z-index:500;width:56px;height:56px;
+  border:0;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}   /* #16A34A: bright green, 3.3:1 against the white + */
+.add-btn svg{width:30px;height:30px}
+.add-btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #16A34A}
+.spot-btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px var(--bad)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:52%;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;
+  box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:10px 16px 16px}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.near{background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.near{overflow-wrap:anywhere}
+.near.empty{flex-direction:row;align-items:center;color:var(--mute)}.near.empty svg{width:28px;flex:none}.near.empty p{margin:0}
+.eyebrow{font-size:13px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.04em}
+.takes{display:flex;gap:6px;flex-wrap:wrap}
+.tchip{background:var(--c);color:var(--ink);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:800}
+.dist{margin:0;font-size:15px;color:var(--soft)}
+.dist svg{width:20px;height:20px;color:var(--blue);display:inline-block;vertical-align:-4px;margin-right:4px}.dist span{margin-left:4px}.dist b{color:var(--ink);font-size:17px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2 .btn{min-height:48px;font-size:15px;padding:0 8px;gap:6px;white-space:nowrap}
+/* the bin card: two buttons side by side, long labels wrap */
+.row2 .btn{white-space:normal;line-height:1.2;min-height:52px}
+.blist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.blist button{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;text-align:left}
+.blist span{flex:1;overflow-wrap:anywhere}.blist em{color:var(--warn);display:inline-block;vertical-align:-3px}.blist em svg{width:16px}
+.blist b{font-size:14px;color:var(--mute)}
+.tdots,.blist .tdots{display:flex;gap:2px;flex:none}.tdots i{width:12px;height:12px;border-radius:6px}
+.credit{font-size:12px;color:var(--mute);margin:10px 0 0;text-align:center}
+.sheet h3{margin:14px 0 6px}
+/* map markers */
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
+.pin i{width:20px;height:20px;border-radius:50%;display:block}
+.pin.sel{width:40px;height:40px;background:var(--ink)}.pin.sel i{width:26px;height:26px}
+.pin.blocked{opacity:.55}
+.me{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 8px rgba(26,115,232,.2),0 1px 4px rgba(0,0,0,.3)}
+
+/* No bin picked: the map alone, with a 'Your reports' pill at the bottom centre */
+.reports-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:500;min-height:48px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;padding:0 18px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.reports-pill svg{width:20px;height:20px}
+
+/* The bin card's source tag and the add-a-bin form */
+.srctag{align-self:flex-start;margin:-4px 0 0;font-size:12px;font-weight:700;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.add-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add-type{overflow-wrap:anywhere;line-height:1.2;display:flex;align-items:center;gap:8px;min-height:52px;border:2px solid var(--c);border-radius:16px;background:#fff;color:#121514;font-weight:800;font-size:15px;padding:0 10px;text-align:left}
+.add-type i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none;display:grid;place-items:center;color:var(--k)}
+.add-type i svg{width:16px;height:16px;display:none}
+.add-type[aria-pressed=true]{background:var(--c);color:var(--k)}
+.add-type[aria-pressed=true] i{background:rgba(255,255,255,.55)}
+.add-type[aria-pressed=true] i svg{display:block}
+.rp input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;font-size:16px}

@@ -1,0 +1,17 @@
+/* Rewards screen: list styles are in ui.css (shared with Profile). Shop cards: a picture, the reward and redeem, then the map link. */
+.code-card{padding:20px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.code-card .qr svg{width:200px;height:200px;border-radius:14px;display:block}
+.code-card .code{max-width:100%;overflow-wrap:anywhere;font-size:24px;letter-spacing:.14em;margin-top:4px}
+.code-card .lead{font-size:15px;color:var(--ink)}
+.code-card .pill{margin-top:6px;min-height:44px;padding:0 22px;font-size:17px}
+.shop{margin-top:14px}
+.shop-img{display:block;width:100%;height:150px;object-fit:cover;background:#E3F0E9}
+.shop-img.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--brand);background:linear-gradient(135deg,#E8F3EC,#D3E9DC)}
+.shop-img.ph svg{width:34px;height:34px}
+.shop-img.ph span{font-size:13px;font-weight:600;color:var(--mute)}
+.maps{text-decoration:none;color:var(--brand);font-weight:600;font-size:17px}
+.maps span{flex:1}
+.maps svg{width:20px;height:20px;flex:none}
+.maps .chev{width:13px;height:13px;color:#AEB6B1}
+.shop-fig{position:relative;margin:0}
+.shop-fig figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;line-height:1.3}

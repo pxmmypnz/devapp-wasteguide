@@ -1,0 +1,7 @@
+/* AI review tab: taught examples gallery. */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.ex{border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ex img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line2)}
+.ex div{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.ex button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;flex:none}.ex button svg{width:18px}
+.gallery .empty{grid-column:1/-1}

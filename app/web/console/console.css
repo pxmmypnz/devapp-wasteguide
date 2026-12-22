@@ -1,0 +1,108 @@
+/* Staff console: page shell and the pieces several views share (nav, headings, cards, KPI tiles, buttons, chips, tables,
+   toast, sign-in). Tokens and reset: shared/base.css. Each view owns its rules in views/<name>.css. */
+:root{--dark:#121514}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Inter","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a{color:var(--brand)}
+svg{display:block}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 1 220px;max-width:250px;background:var(--dark);color:#F5F7F4;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;padding:0 8px 18px}.brand svg{width:30px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;padding:0 12px;border-radius:12px;color:#C9D2CD;text-decoration:none;font-weight:600}
+.side a:hover{background:#1F2523}
+.side a[aria-current=page]{background:#2A3330;color:#F5F7F4;font-weight:700}
+.side .out{margin-top:auto;border:1px solid #343B38;color:#F5F7F4}.side .out svg{width:16px}
+.badge{background:var(--rec);color:#1A1400;border-radius:10px;padding:0 8px;font-size:13px;font-weight:800}
+.main{flex:999 1 560px;padding:26px clamp(16px,3vw,40px) 48px;display:flex;flex-direction:column}
+.view{display:flex;flex-direction:column;gap:18px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em}
+h2{margin:0 0 4px;font-size:19px;line-height:1.25}
+.sub{margin:2px 0 0;color:var(--mute);font-size:15px}
+.sample{display:inline-block;background:#FFF1C2;color:#6B4E00;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;vertical-align:2px}
+.seg{display:flex;background:#E6E9E3;border-radius:12px;padding:4px;gap:4px}
+.seg button{height:38px;padding:0 14px;border-radius:9px;border:0;background:transparent;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+/* Phones: one row of equal, 44px-tall segments with a thin divider between them ;
+   metric buttons use their short label so all three fit without wrapping. */
+.l-short{display:none}
+@media(max-width:600px){
+  .seg{gap:0;width:100%}
+  .seg button{flex:1 1 0;height:44px;padding:0 6px;white-space:nowrap;position:relative}
+  .seg button+button::before{content:"";position:absolute;left:-.5px;top:10px;bottom:10px;width:1px;background:#B4BBB3}
+  .seg button[aria-pressed=true]{z-index:1}
+  #dMetric .l-long{display:none}#dMetric .l-short{display:inline}
+}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:18px;padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.kpi span{font-size:14px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:clamp(30px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.kpi small{font-size:14px;color:var(--mute)}
+a.kpi:hover{outline:2px solid var(--line)}
+.kpi.warn b{color:#B3571B}
+.kpi .delta{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--mute);margin-top:2px}
+.kpi .delta.up{color:var(--brand)}.kpi .delta.down{color:#B3261E}
+@media(min-width:1100px){.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border-radius:18px;padding:18px 20px}
+.span2{grid-column:span 2}
+@media(max-width:700px){.span2{grid-column:auto}}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.kv:last-child{border:0}.kv span{color:var(--mute)}
+.ok{color:var(--brand)}.bad{color:#B3261E}
+.empty{color:var(--mute);padding:10px 0}
+.hint{color:var(--mute);font-size:14px}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:800}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}
+.table{background:var(--card);border-radius:18px;overflow:hidden}
+.chip{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;vertical-align:2px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;margin:12px 0}
+.field input,.field select{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:16px;font-weight:400}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;z-index:10}
+.toast.err{background:#B3261E}
+/* staff sign-in */
+.signin{position:fixed;inset:0;background:rgba(20,30,20,.6);display:grid;place-items:center;z-index:100;padding:16px}
+.signin[hidden]{display:none}
+.signin-card{background:#fff;border-radius:20px;padding:28px;width:min(100%,380px);display:grid;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.signin-card h1{margin:0}
+.signin-card .sub{margin:0}
+.signin-card .err{color:#B3261E;font-weight:700;margin:0}
+.btn-primary{height:48px;border:0;border-radius:12px;background:#0B4F2C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.who{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;opacity:.85;flex-wrap:wrap}
+.link-btn{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+.link-btn[hidden]{display:none}
+.mute{color:var(--mute)}
+/* Phone and narrow tablet: the sidebar becomes a sticky top bar (brand + actions, then a scrollable row of tabs)
+   instead of wrapping into a 250px block above the page. */
+@media(max-width:800px){
+  .side{position:sticky;top:0;z-index:20;flex:1 1 100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"brand out who" "tabs tabs tabs";align-items:center;gap:10px 12px;padding:10px 14px 10px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .brand{grid-area:brand;padding:0 2px;font-size:17px;white-space:nowrap}.brand svg{width:26px}
+  .tabs{grid-area:tabs;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+  .tabs::-webkit-scrollbar{display:none}
+  .side .tabs a{flex:none;height:40px;padding:0 14px;border-radius:20px;background:#1C2220;white-space:nowrap}
+  .side .tabs a[aria-current=page]{background:#F5F7F4;color:var(--dark)}
+  .side .out{grid-area:out;margin:0;height:36px;padding:0 10px;font-size:14px;border-radius:10px;white-space:nowrap}
+  .who{grid-area:who;margin:0;font-size:14px;flex-wrap:nowrap;white-space:nowrap}
+  .main{flex-basis:100%;padding-top:20px}
+}
+@media(max-width:480px){
+  .who #who{display:none}           /* name is in the button's tooltip; keeps the top bar on one line */
+  .out-long{display:none}
+}
+@media(min-width:481px){.out-short{display:none}}
+/* Districts map key: the dashed swatch matches the tourist-zone circles (dashed #121514 outline, no fill). */
+.zkey{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.9);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:700;color:var(--ink);pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.zkey-sw{width:16px;height:16px;border-radius:50%;border:1.5px dashed #121514;flex:none}
+
+/* the app icon in the header */
+.brand-img{width:32px;height:32px;border-radius:9px;flex:none}

@@ -1,0 +1,33 @@
+{
+  "_points_note": "Points a visitor earns for a correct bin check (the photo shows the right bin), and the most one wallet can earn this way per day.",
+  "points_per_bin_check": 10,
+  "max_bin_check_points_per_day": 100,
+  "_shops_note": "Sample partner shops for the demo. Replace with real partners.",
+  "shops": [
+    {
+      "id": "nimman-cafe",
+      "photo": "/vendor/shops/nimman-cafe.jpg",
+      "photo_credit": "Thai Red Ice Milk Tea, Siam Siam (CC0, Wikimedia Commons)",
+      "name": "Nimman café",
+      "reward": "Free iced tea",
+      "cost": 30
+    },
+    {
+      "id": "bazaar-stall",
+      "photo": "/vendor/shops/night-bazaar-stall.jpg",
+      "photo_credit": "Chiang Mai Night Bazaar (public domain, Wikimedia Commons)",
+      "name": "Night Bazaar stall",
+      "reward": "10% off any item",
+      "cost": 50
+    },
+    {
+      "id": "oldcity-tea",
+      "photo": "/vendor/shops/old-city-tea-house.jpg",
+      "photo_credit": "Cha Thai Bingsu (CC BY 2.0, Wikimedia Commons)",
+      "name": "Old City tea house",
+      "reward": "Free dessert",
+      "cost": 80
+    }
+  ],
+  "shops_are_samples": true
+}

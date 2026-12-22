@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F1">
+<meta name="mobile-web-app-capable" content="yes">
+<title>WasteGuide</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/vendor/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/vendor/brand/icon-180.png">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/mobile/app.css">
+<link rel="stylesheet" href="/mobile/ui.css">
+</head>
+<body>
+<!-- On a laptop the app sits in a phone-sized frame; on a phone it fills the screen. -->
+<div class="phone">
+  <div class="app">
+    <header class="top">
+      <div class="brand"><img id="logo" class="brand-img" src="/vendor/brand/icon-64.png" alt="" width="32" height="32">WasteGuide</div>
+      <div class="top-end"><span class="pts" hidden><span data-i="gift"></span><b></b></span>
+      <div class="lang-pick"><button type="button" id="lang" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"></button><ul id="langList" class="lang-list" role="listbox" aria-label="Language" hidden></ul></div>
+    </div>
+    </header>
+    <main class="screens">
+      <section id="s-scan" class="screen" aria-label="Scan"></section>
+      <section id="s-map" class="screen" aria-label="Map" hidden></section>
+      <section id="s-reward" class="screen" aria-label="Rewards" hidden></section>
+      <section id="s-profile" class="screen" aria-label="Profile" hidden></section>
+    </main>
+    <nav class="tabs" aria-label="Main">
+      <a href="#scan" data-s="scan"><span data-i="scan"></span><b data-k="tab_scan"></b></a>
+      <a href="#map" data-s="map"><span data-i="pin"></span><b data-k="tab_map"></b></a>
+      <a href="#reward" data-s="reward"><span data-i="gift"></span><b data-k="tab_reward"></b></a>
+      <a href="#profile" data-s="profile"><span data-i="user"></span><b data-k="tab_profile"></b></a>
+    </nav>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+</div>
+<!-- Still photos only: the phone's own camera app (capture) or the gallery. -->
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" hidden>
+<!-- Report photo: camera, or the gallery (no capture attribute). Used by the map's report form. -->
+<input type="file" id="repIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="repGal" accept="image/*" hidden>
+<script src="/vendor/qrcode.js"></script>
+<script type="module" src="/mobile/app.js"></script>
+</body>
+</html>

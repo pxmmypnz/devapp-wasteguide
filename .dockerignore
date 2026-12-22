@@ -1,0 +1,18 @@
+# Keep the build context small and free of local data, secrets and build output.
+.git
+.gitattributes
+.DS_Store
+**/__pycache__
+**/*.pyc
+node_modules
+app/dist
+app/data
+media
+docs
+.env
+.env.*
+**/*.pem
+**/*.key
+Dockerfile
+.dockerignore
+**/._*

@@ -1,0 +1,8 @@
+{
+  "_dashboard_note": "Staff dashboard alert rules. wrong_bin: a district with at least wrong_bin_min_checks bin checks in the period and fewer than wrong_bin_below_pct percent correct. district_problems: a district with at least problem_open_reports open reports.",
+  "dashboard": {
+    "wrong_bin_min_checks": 5,
+    "wrong_bin_below_pct": 60,
+    "problem_open_reports": 3
+  }
+}

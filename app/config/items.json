@@ -1,0 +1,289 @@
+{
+  "_co2_note": "co2_saved_g = grams of CO2e avoided when this item goes in the right bin. PLACEHOLDER estimates, not sourced: replace with a cited emissions factor before showing these numbers to judges.",
+  "_weight_note": "weight_g = typical weight of one item in grams. PLACEHOLDER estimates, not measured: the admin dashboard shows weight only as 'estimated'. Replace with weights from the pilot bin audit.",
+  "_items_note": "Each item lists English text prompts the AI compares the camera image with ('a photo of \u2026' is added). Add prompts or items here; no retraining needed.",
+  "items": {
+    "plastic_bottle": {
+      "bin": "recycle",
+      "co2_saved_g": 80,
+      "icon": "bottle",
+      "name": {
+        "en": "Plastic bottle",
+        "th": "\u0e02\u0e27\u0e14\u0e1e\u0e25\u0e32\u0e2a\u0e15\u0e34\u0e01",
+        "zh": "\u5851\u6599\u74f6",
+        "ko": "\ud50c\ub77c\uc2a4\ud2f1\ubcd1"
+      },
+      "prompts": [
+        "a plastic water bottle",
+        "a plastic soda bottle",
+        "an empty PET bottle"
+      ],
+      "weight_g": 25
+    },
+    "glass_bottle": {
+      "bin": "recycle",
+      "co2_saved_g": 60,
+      "icon": "glass",
+      "name": {
+        "en": "Glass bottle",
+        "th": "\u0e02\u0e27\u0e14\u0e41\u0e01\u0e49\u0e27",
+        "zh": "\u73bb\u7483\u74f6",
+        "ko": "\uc720\ub9ac\ubcd1"
+      },
+      "prompts": [
+        "a glass bottle",
+        "a beer bottle"
+      ],
+      "weight_g": 350
+    },
+    "can": {
+      "bin": "recycle",
+      "co2_saved_g": 120,
+      "icon": "can",
+      "name": {
+        "en": "Can",
+        "th": "\u0e01\u0e23\u0e30\u0e1b\u0e4b\u0e2d\u0e07",
+        "zh": "\u6613\u62c9\u7f50",
+        "ko": "\uce94"
+      },
+      "prompts": [
+        "an aluminium drink can",
+        "a soda can",
+        "a crushed metal can"
+      ],
+      "weight_g": 15
+    },
+    "paper_box": {
+      "bin": "recycle",
+      "co2_saved_g": 40,
+      "icon": "carton",
+      "name": {
+        "en": "Paper / carton",
+        "th": "\u0e01\u0e23\u0e30\u0e14\u0e32\u0e29 / \u0e01\u0e25\u0e48\u0e2d\u0e07",
+        "zh": "\u7eb8 / \u7eb8\u76d2",
+        "ko": "\uc885\uc774 / \uc885\uc774\ud329"
+      },
+      "prompts": [
+        "a cardboard box",
+        "a paper carton",
+        "a milk carton",
+        "a sheet of paper"
+      ],
+      "weight_g": 60
+    },
+    "fruit_peel": {
+      "bin": "organic",
+      "co2_saved_g": 20,
+      "icon": "peel",
+      "name": {
+        "en": "Fruit / peel",
+        "th": "\u0e1c\u0e25\u0e44\u0e21\u0e49 / \u0e40\u0e1b\u0e25\u0e37\u0e2d\u0e01",
+        "zh": "\u6c34\u679c / \u679c\u76ae",
+        "ko": "\uacfc\uc77c / \uaecd\uc9c8"
+      },
+      "prompts": [
+        "a banana peel",
+        "a banana",
+        "fruit peel",
+        "a piece of fruit"
+      ],
+      "weight_g": 80
+    },
+    "food": {
+      "bin": "organic",
+      "co2_saved_g": 30,
+      "icon": "food",
+      "name": {
+        "en": "Food scraps",
+        "th": "\u0e40\u0e28\u0e29\u0e2d\u0e32\u0e2b\u0e32\u0e23",
+        "zh": "\u5269\u996d\u83dc",
+        "ko": "\uc74c\uc2dd\ubb3c"
+      },
+      "prompts": [
+        "leftover food",
+        "food scraps",
+        "a pizza",
+        "a plate of food",
+        "cooked rice"
+      ],
+      "weight_g": 250
+    },
+    "plastic_bag": {
+      "bin": "general",
+      "icon": "bag",
+      "name": {
+        "en": "Plastic bag / wrapper",
+        "th": "\u0e16\u0e38\u0e07\u0e1e\u0e25\u0e32\u0e2a\u0e15\u0e34\u0e01 / \u0e0b\u0e2d\u0e07\u0e02\u0e19\u0e21",
+        "zh": "\u5851\u6599\u888b / \u5305\u88c5",
+        "ko": "\ube44\ub2d0\ubd09\uc9c0 / \ud3ec\uc7a5\uc9c0"
+      },
+      "prompts": [
+        "a plastic bag",
+        "a snack wrapper",
+        "a chip bag"
+      ],
+      "weight_g": 8
+    },
+    "cup": {
+      "bin": "general",
+      "icon": "cup",
+      "name": {
+        "en": "Cup",
+        "th": "\u0e41\u0e01\u0e49\u0e27\u0e19\u0e49\u0e33",
+        "zh": "\u676f\u5b50",
+        "ko": "\ucef5"
+      },
+      "prompts": [
+        "a plastic cup",
+        "a disposable paper coffee cup",
+        "a cup with a straw",
+        "a bubble tea cup"
+      ],
+      "weight_g": 12
+    },
+    "foam_box": {
+      "bin": "general",
+      "icon": "foam",
+      "name": {
+        "en": "Foam box",
+        "th": "\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e42\u0e1f\u0e21",
+        "zh": "\u6ce1\u6cab\u9910\u76d2",
+        "ko": "\uc2a4\ud2f0\ub85c\ud3fc \uc6a9\uae30"
+      },
+      "prompts": [
+        "a styrofoam food container",
+        "a foam takeaway box"
+      ],
+      "weight_g": 20
+    },
+    "straw": {
+      "bin": "general",
+      "icon": "straw",
+      "name": {
+        "en": "Straw",
+        "th": "\u0e2b\u0e25\u0e2d\u0e14",
+        "zh": "\u5438\u7ba1",
+        "ko": "\ube68\ub300"
+      },
+      "prompts": [
+        "plastic drinking straws"
+      ],
+      "weight_g": 1
+    },
+    "tissue": {
+      "bin": "general",
+      "icon": "tissue",
+      "name": {
+        "en": "Tissue",
+        "th": "\u0e17\u0e34\u0e0a\u0e0a\u0e39\u0e48",
+        "zh": "\u7eb8\u5dfe",
+        "ko": "\ud734\uc9c0"
+      },
+      "prompts": [
+        "a used tissue",
+        "a paper napkin"
+      ],
+      "weight_g": 5
+    },
+    "textile": {
+      "bin": "general",
+      "icon": "towel",
+      "name": {
+        "en": "Towel / cloth",
+        "th": "\u0e1c\u0e49\u0e32\u0e02\u0e19\u0e2b\u0e19\u0e39 / \u0e1c\u0e49\u0e32",
+        "zh": "\u6bdb\u5dfe / \u5e03",
+        "ko": "\uc218\uac74 / \ucc9c"
+      },
+      "prompts": [
+        "a towel",
+        "a folded towel",
+        "a towel with a printed picture",
+        "a piece of cloth",
+        "clothing"
+      ],
+      "weight_g": 150
+    },
+    "mask": {
+      "bin": "general",
+      "icon": "mask",
+      "name": {
+        "en": "Face mask",
+        "th": "\u0e2b\u0e19\u0e49\u0e32\u0e01\u0e32\u0e01\u0e2d\u0e19\u0e32\u0e21\u0e31\u0e22",
+        "zh": "\u53e3\u7f69",
+        "ko": "\ub9c8\uc2a4\ud06c"
+      },
+      "prompts": [
+        "a disposable face mask"
+      ],
+      "weight_g": 4
+    },
+    "battery": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "battery",
+      "name": {
+        "en": "Battery",
+        "th": "ถ่านไฟฉาย / แบตเตอรี่",
+        "zh": "电池",
+        "ko": "건전지"
+      },
+      "prompts": [
+        "a battery",
+        "an AA battery",
+        "a button cell battery"
+      ]
+    },
+    "light_bulb": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "bulb",
+      "name": {
+        "en": "Light bulb or tube",
+        "th": "หลอดไฟ",
+        "zh": "灯泡 / 灯管",
+        "ko": "전구 / 형광등"
+      },
+      "prompts": [
+        "a fluorescent light tube",
+        "a light bulb"
+      ]
+    },
+    "aerosol_can": {
+      "bin": "hazardous",
+      "co2_saved_g": 0,
+      "icon": "spray",
+      "name": {
+        "en": "Spray can or chemicals",
+        "th": "สเปรย์ / สารเคมี",
+        "zh": "喷雾罐 / 化学品",
+        "ko": "스프레이 / 화학제품"
+      },
+      "prompts": [
+        "an aerosol spray can",
+        "a bottle of household cleaner"
+      ]
+    },
+    "unknown": {
+      "bin": null,
+      "icon": "unknown",
+      "name": {
+        "en": "Unrecognised item",
+        "th": "\u0e44\u0e21\u0e48\u0e17\u0e23\u0e32\u0e1a\u0e0a\u0e19\u0e34\u0e14",
+        "zh": "\u672a\u8bc6\u522b\u7269\u54c1",
+        "ko": "\uc54c \uc218 \uc5c6\ub294 \ubb3c\uac74"
+      },
+      "prompts": [],
+      "weight_g": 50
+    }
+  },
+  "_background_note": "What the camera sees when nobody is holding an item. These stop false scans.",
+  "background_prompts": [
+    "an empty room",
+    "a person's face",
+    "a plain wall",
+    "an empty hand",
+    "a blurry photo",
+    "a person standing",
+    "a ceiling"
+  ]
+}

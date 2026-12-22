@@ -1,0 +1,7 @@
+{
+  "_note": "Bins that visitors add from the map: no other bin within duplicate_radius_m metres, and at most max_suggestions_per_hour per IP address.",
+  "user_bins": {
+    "duplicate_radius_m": 15,
+    "max_suggestions_per_hour": 10
+  }
+}

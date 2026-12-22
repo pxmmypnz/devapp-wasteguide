@@ -1,0 +1,11 @@
+/* Reports tab: report-type meters and the report rows. */
+.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.trow span{display:flex;gap:8px;align-items:center}.trow svg{width:18px;color:var(--mute)}.trow b{text-align:right}
+.trow .meter{height:10px;border-radius:5px;background:var(--line2);overflow:hidden}.trow .meter i{display:block;height:100%;background:var(--gen)}
+.rrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.rrow img,.rrow .noph{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--line2);display:grid;place-items:center;color:var(--mute)}
+.rrow .noph svg{width:26px}
+.rrow .t{font-weight:700}.rrow .m{font-size:14px;color:var(--mute)}
+.rrow select{height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 8px}
+.rrow.done{opacity:.6}
+#rRows{max-height:640px;overflow:auto}

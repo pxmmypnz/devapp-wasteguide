@@ -1,0 +1,32 @@
+/* Districts tab: the Chiang Mai map, its legend, zone labels and the sortable table. */
+.dist{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+@media(max-width:1500px){.dist{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{display:flex;flex-direction:column;gap:8px}
+#dMap{height:520px;border-radius:14px;background:#DDE2DC;overflow:hidden;z-index:0}
+#dMap.nomap{display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);align-items:center}
+.mlegend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.mlegend .lbar{display:inline-flex;align-items:center;gap:6px}
+.mlegend .lbar i{width:120px;height:12px;margin:0;border-radius:6px;opacity:.7}
+.mlegend i.nodata{background:#C9CEC9;opacity:.7}
+.mlegend .lhint{flex-basis:100%}
+.mlegend .lt{font-weight:700;color:var(--ink)}
+.dtip{font:14px/1.4 inherit}.dtip .th{color:#5A6560}
+.dtable{overflow:auto;max-height:480px;border:1px solid var(--line2);border-radius:14px}
+.dtable table{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th,.dtable td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+.dtable thead th{position:sticky;top:0;background:#F6F7F4;padding:0;z-index:1}
+.dtable thead button{width:100%;min-height:40px;border:0;background:none;font-weight:700;padding:0 10px;text-align:right;color:var(--soft)}
+.dtable thead th:first-child button{text-align:left}
+.dtable tbody th{text-align:left;font-weight:700;white-space:normal}
+.dtable tbody th small{display:block;font-weight:400;color:var(--mute)}
+.dtable tbody tr{cursor:pointer}
+.dtable tbody tr:hover{background:#F6F7F4}
+.dtable tbody tr.hl{background:#E3F1E8;box-shadow:inset 4px 0 0 var(--brand)}
+.zlabel{background:rgba(255,255,255,.85);border:0;box-shadow:none;font-weight:700;font-size:12px;padding:1px 6px;border-radius:6px}
+.zlabel::before{display:none}
+.showall{display:flex;gap:8px;align-items:center;margin-top:8px}
+#dMap.far .zlabel{display:none}
+.mlegend .lbins{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+/* Bin dots sit on top of the coloured districts: a heavy white ring and a soft shadow keep them visible. */
+.bin-dot{filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}

@@ -1,0 +1,42 @@
+{
+  "locations": [
+    "Doi Suthep",
+    "Nimman",
+    "Old City",
+    "Night Bazaar"
+  ],
+  "_areas_note": "Mobile app scans are counted under the named location whose centre is within radius_m of where the photo was taken; anything else is 'Other area'. Centres are approximate.",
+  "location_areas": {
+    "Doi Suthep": {
+      "lat": 18.8049,
+      "lng": 98.9216,
+      "radius_m": 1500
+    },
+    "Nimman": {
+      "lat": 18.7988,
+      "lng": 98.9676,
+      "radius_m": 900
+    },
+    "Old City": {
+      "lat": 18.7884,
+      "lng": 98.9853,
+      "radius_m": 1200
+    },
+    "Night Bazaar": {
+      "lat": 18.7853,
+      "lng": 99.0004,
+      "radius_m": 600
+    }
+  },
+  "_map_note": "Mobile app map: where it centres when the user's location is unknown, and the bounding box (south, west, north, east) the OpenStreetMap importer fetches bins for.",
+  "map_default_center": {
+    "lat": 18.7884,
+    "lng": 98.9853
+  },
+  "osm_import_bbox": [
+    18.74,
+    98.88,
+    18.83,
+    99.04
+  ]
+}

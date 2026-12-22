@@ -1,0 +1,38 @@
+# macOS / iCloud
+.DS_Store
+.AppleDouble
+.LSOverride
+*.icloud
+.Trash-*
+
+# Python
+__pycache__/
+*.pyc
+
+# Local database, seed-ID file and photos (created on first run; holds real scans and wallets)
+app/data/
+app/data/*.db
+app/data/*.db-journal
+app/data/*.db-wal
+app/data/*.db-shm
+
+# Editors / env
+.vscode/
+.idea/
+.env
+
+# Node / Vite (npm install, npm run build)
+node_modules/
+app/dist/
+
+# Local env files
+.env.*
+
+# Photos attached to mobile app problem reports
+app/data/reports/
+
+# Local HTTPS certificates (mkcert) for testing on a phone
+app/data/*.pem
+
+# Private keys and certificates
+*.pem

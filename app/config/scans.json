@@ -1,0 +1,20 @@
+{
+  "points_per_scan": 10,
+  "_visit_note": "Points are collected once per visit: scans at a station less than visit_gap_seconds apart form one visit, and the (v1) kiosk showed one QR for the whole visit. Only the first max_point_items_per_visit items earn points, so waving the same bottle again does not farm points.",
+  "visit_gap_seconds": 45,
+  "max_point_items_per_visit": 5,
+  "_privacy_note": "Photos: the app sends a photo only when a scan needs staff review (confidence below review_below, or the visitor picked the bin). The photo is deleted once staff review the scan, or after photo_retention_days. Teaching keeps the photo with the taught example.",
+  "photo_retention_days": 7,
+  "languages": [
+    "en",
+    "th",
+    "zh",
+    "ko"
+  ],
+  "language_names": {
+    "en": "EN",
+    "th": "ไทย",
+    "zh": "中文",
+    "ko": "한국어"
+  }
+}

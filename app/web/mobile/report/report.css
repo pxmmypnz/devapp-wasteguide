@@ -1,0 +1,59 @@
+/* Report a problem, inside the map's bottom sheet: the form, the confirmation, "Your reports".
+   Problem-type colours are set on each chip (--c strong, --t light tint) by report.js. */
+
+/* the sheet grows for the form and the list */
+.sheet.tall{max-height:68%}
+
+/* shared sheet pieces */
+.rp{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:20px;padding:12px 14px 14px}
+.rp h3{margin:8px 0 0;font-size:15px}
+.rp-head{display:flex;align-items:center;gap:8px}
+.rp-head h2{flex:1;font-size:20px}
+.rp-back{width:48px;height:48px;border:0;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.rp-back svg{width:24px;height:24px}
+.rp-for{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.rp-for svg{width:26px;height:26px;color:var(--brand);flex:none}
+.rp-for b{overflow-wrap:anywhere;display:block;font-size:16px}
+.rp-for small{display:block;color:var(--mute);font-size:13px}
+.rp .note{margin:0}
+
+/* problem type chips: big icon disc in the type's colour, label beside it */
+.rp-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rp-type{display:flex;align-items:center;gap:10px;min-height:60px;border:2px solid var(--line);border-radius:16px;
+  background:#fff;padding:8px 10px;text-align:left;font-weight:800;font-size:15px;line-height:1.2}
+.rp-type i{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.rp-type svg{width:24px;height:24px}
+.rp-type span{min-width:0;overflow-wrap:anywhere}
+.rp-type[aria-pressed=true]{border-color:var(--c);background:var(--t);box-shadow:0 0 0 1px var(--c) inset}
+
+/* photo: camera or gallery */
+.rp-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rp-btn{min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;line-height:1.2}
+.rp-btn svg{width:22px;height:22px;flex:none}
+.rp-pic{display:flex;align-items:center;gap:12px}
+.rp-pic img{width:80px;height:80px;object-fit:cover;border-radius:14px;flex:none}
+
+/* note and send */
+.rp-label{font-weight:700;color:var(--soft);font-size:15px;margin-top:4px}
+.rp textarea{width:100%;min-height:64px;margin:0}
+.rp .sub{margin:0}
+.rp .btn.big{min-height:60px}
+
+/* confirmation */
+.rp-done{align-items:center;text-align:center;padding-top:16px;padding-bottom:18px}
+.rp-done p{margin:0;color:var(--soft);font-size:16px}
+.rp-tick{width:84px;height:84px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center}
+.rp-tick svg{width:46px;height:46px}
+.rp-done .status{font-size:14px;padding:4px 12px}
+.rp-mark{display:flex;align-items:center;gap:8px;background:#FFE3DF;color:#8A1F12;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700;width:100%;text-align:left}
+.rp-mark svg{width:20px;flex:none}
+.rp-done .btn{margin-top:2px}
+
+/* your reports */
+.rp-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rp-list li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px}
+.rp-list li>svg{width:26px;height:26px;flex:none;color:var(--soft)}
+.rp-list span{flex:1;min-width:0}
+.rp-list b{display:block;overflow-wrap:anywhere}
+.rp-list small{display:block;color:var(--mute);font-size:13px}

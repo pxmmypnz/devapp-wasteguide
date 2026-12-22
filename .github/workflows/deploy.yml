@@ -1,0 +1,93 @@
+# Build the image, push it to ECR, and roll it out on the EC2 instance.
+# Runs on a push to the `v2` branch, or by hand (Actions tab → deploy → Run workflow).
+#
+# Setup is already done in AWS (account <AWS_ACCOUNT_ID>, region ap-southeast-2):
+#   - IAM role wasteguide-github-deploy (GitHub OIDC, limited to daydeda/XWaste on v2): ECR push + SSM deploy
+#   - ECR repository wasteguide
+#   - EC2 instance <INSTANCE_ID> with role wasteguide-ec2 (SSM + ECR read)
+# The values below are not secrets; the role's trust policy is what limits who can use it.
+# No GitHub environment or secrets are needed.
+
+name: deploy
+
+on:
+  push:
+    branches: [v2]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC login to AWS
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false   # let a running deploy finish; queue the next one
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ap-southeast-2
+      DOCKER_PLATFORM: linux/arm64
+      AWS_ROLE_ARN: arn:aws:iam::<AWS_ACCOUNT_ID>:role/wasteguide-github-deploy
+      INSTANCE_ID: <INSTANCE_ID>
+      ECR_REPO: wasteguide
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up QEMU and Buildx (cross-build for the instance's architecture)
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push the image (tagged with the commit SHA and latest)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ env.DOCKER_PLATFORM }}
+          push: true
+          tags: |
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPO }}:${{ github.sha }}
+            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPO }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy on the instance through SSM (no SSH port needed)
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPO }}:${{ github.sha }}
+        run: |
+          # Send the deploy script to the instance and run it with the image to roll out.
+          SCRIPT_B64=$(base64 -w0 deploy/remote-deploy.sh)
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --comment "deploy ${GITHUB_SHA::7}" \
+            --parameters "commands=[\"echo $SCRIPT_B64 | base64 -d > /tmp/remote-deploy.sh\",\"bash /tmp/remote-deploy.sh $IMAGE\"]" \
+            --query Command.CommandId --output text)
+          echo "SSM command: $CMD_ID"
+
+          # Poll until the command finishes (pull + health check can take a few minutes).
+          STATUS=Pending
+          for _ in $(seq 1 60); do
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in
+              Pending|InProgress|Delayed) sleep 10 ;;
+              *) break ;;
+            esac
+          done
+
+          # Show what the instance printed, then fail the job unless the deploy succeeded.
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent,StandardErrorContent]' --output text || true
+          echo "Deploy status: $STATUS"
+          [ "$STATUS" = "Success" ]
